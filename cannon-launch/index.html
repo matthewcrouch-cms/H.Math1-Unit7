@@ -174,6 +174,8 @@ footer a{color:var(--muted)}
 #calc.dragging iframe{pointer-events:none}
 #calc .grip{position:absolute;right:2px;bottom:0;font-size:12px;color:#8FA6B8;pointer-events:none}
 @media (max-width:560px){#calc{left:8px!important;right:8px!important;top:auto!important;bottom:8px!important;width:auto!important;height:62vh!important;resize:none}}
+.nb{background:#FFF8E6;border:2px dashed #E8B84A;border-radius:12px;padding:8px 12px;font-size:.92rem;line-height:1.45;color:#5C4300;margin:6px 0 8px}
+.nb b{color:#4A3600}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -469,6 +471,7 @@ function bindKeys(root){
     const st=el.selectionStart??el.value.length,en=el.selectionEnd??el.value.length;el.value=el.value.slice(0,st)+ins+el.value.slice(en);el.focus();el.selectionStart=el.selectionEnd=st+ins.length;el.dispatchEvent(new Event('input'));});
   $$('.ex',root).forEach(el=>{const pv=$('#'+el.id+'Pv');if(!pv)return;const upd=()=>{const v=el.value.trim();if(!v){pv.textContent='';return;}pv.innerHTML=tryParse(v)?`Reads as: <b>${pretty(v)}</b>`:'<span style="color:var(--bad)">Check your typing (missing parenthesis?)</span>';};el.addEventListener('input',()=>{el.classList.remove('no');upd();});upd();});
 }
+const NB=(pg,txt)=>`<div class="nb">📝 <b>In your notes (${pg}):</b> ${txt}</div>`;
 const head=(n,title,ok)=>`<h4><span>${n?`Step ${n} · `:''}${title}</span>${ok?'<span class="ck">✓ Done</span>':''}</h4>`;
 const fbSet=(id,cls,msg)=>{const e=$('#'+id);if(e){e.className='fb '+cls;e.innerHTML=msg;}};
 const mark=(el,ok)=>{el.classList.remove('ok','no');el.classList.add(ok?'ok':'no');};
@@ -514,7 +517,8 @@ function upd1(scroll){
     ${choiceRow('vel',[{id:'up',label:'It rises 406 feet every second'},{id:'high',label:'It is 406 feet high'},{id:'time',label:'It flies for 406 seconds'}],s.vel,'up')}
     ${fbChoice(s.vel,'up',{up:'✓ Every second, it goes 406 feet higher.',high:'That\'s a speed, not a height. Feet <b>per second</b> tells how fast the height changes.',time:'Look at the units: feet per second. It\'s how many feet each second.'})}</div>`;
   if(s.vel==='up') h+=`<div class="qstep ${s.tblOk?'doneStep':''}">${head(2,'Complete the table',s.tblOk)}
-    <p>Fire the cannon if you'd like, then find the height at each time with <b>no gravity</b>.</p>
+    ${NB('p. 44 #1','Complete the table, including the last column, <b>t</b>. Then check your numbers here.')}
+    <p>Fire the cannon if you'd like, then check the height at each time with <b>no gravity</b>.</p>
     <table class="tbl"><thead><tr><th>Time (s)</th><th>Height (ft)</th></tr></thead><tbody>
     ${[0,1,2,3,4,5].map(k=>`<tr><td>${k}</td><td>${k===0?'<b>10</b>':`<input data-h1="${k}" inputmode="decimal" value="${esc(s.tblOk?ng1(k):(s.tbl[k]||''))}" ${s.tblOk?'readonly class="ok"':''}>`}</td></tr>`).join('')}
     </tbody></table>${s.tblOk?'':'<button class="btn" id="cT1" style="margin-top:8px">Check</button>'}<div class="fb ${s.tblOk?'ok':''}" id="fbT1">${s.tblOk?'✓ Start at 10 and add 406 every second.':''}</div></div>`;
@@ -524,7 +528,8 @@ function upd1(scroll){
     ${choiceRow('dom1',[{id:'all',label:'All real numbers'},{id:'ge0',label:'t ≥ 0'},{id:'05',label:'0 ≤ t ≤ 5'}],s.dom,'ge0')}
     ${fbChoice(s.dom,'ge0',{ge0:'✓ Time starts at 0, and with no gravity the ball would never come down, so it keeps going forever.',all:'Negative time would be before the cannon fired. Does that make sense here?',['05']:'We only made a table up to 5 seconds, but with no gravity, would the ball stop at 5 seconds?'})}</div>`; }
   if(s.dom==='ge0') h+=`<div class="qstep ${s.eqOk?'doneStep':''}">${head(4,'Write the equation',s.eqOk)}
-    <p>Write an equation for the height <b>d</b> of the ball <b>t</b> seconds after it was fired, if there was no gravity.</p>
+    ${NB('p. 44 #2','Write the equation. The <b>t</b> column of your table is a big hint!')}
+    <p>Then check it here: the height <b>d</b> of the ball <b>t</b> seconds after it was fired, if there was no gravity.</p>
     ${exInput('e1','d',s.eqOk?s.eq:(s.eqTry||''),s.eqOk)}
     ${s.eqOk?'':'<button class="btn" id="cE1">Check</button>'}<div class="fb ${s.eqOk?'ok':''}" id="fbE1">${s.eqOk?'✓ <b>d = 10 + 406t</b>: a <b>linear</b> function. Start at 10, rise 406 ft each second.':''}</div></div>`;
   if(s.eqOk) h+=nextBtn(2,'Next: Turn on gravity →','to2');
@@ -577,7 +582,10 @@ function draw2(t){
 }
 function upd2(scroll){
   const s=state.s2,P=$('#p2');
-  let h=`<div class="qstep ${s.diffOk?'doneStep':''}">${head(1,'Compare the tables',s.diffOk)}
+  let h=`<div class="qstep">${head(0,'📝 Notes first',false)}
+    ${NB('p. 44 #1','Compare the real heights with your no-gravity table. Write at least <b>two observations</b>.')}
+    ${NB('p. 44 #1a','Plot <b>both</b> tables on the grid in your notes. Then press <b>🔥 Fire!</b> to compare with the graph here.')}</div>
+  <div class="qstep ${s.diffOk?'doneStep':''}">${head(1,'Compare the tables',s.diffOk)}
     <p>How much <b>lower</b> is the real cannonball than the no-gravity cannonball at each time? Subtract: no gravity − with gravity.</p>
     <table class="tbl"><thead><tr><th>Time (s)</th><th>No gravity − with gravity</th></tr></thead><tbody>
     ${[1,2,3,4,5].map(k=>`<tr><td>${k}</td><td><input data-d2="${k}" inputmode="decimal" value="${esc(s.diffOk?16*k*k:(s.diff[k]||''))}" ${s.diffOk?'readonly class="ok"':''}></td></tr>`).join('')}
@@ -588,11 +596,12 @@ function upd2(scroll){
     ${choiceRow('seen',[{id:'fall',label:'Falling from the Sky: how far the rock fell'},{id:'garden',label:"Noah's Garden areas"},{id:'exp',label:'An exponential pattern'}],s.seen,'fall')}
     ${fbChoice(s.seen,'fall',{fall:'✓ Those are exactly the distances the rock fell: <b>16t²</b>. Gravity pulls the cannonball down by 16t² feet, just like the falling rock.',garden:'Not quite. Think about the rock dropped from the 500-ft building.',exp:'Check the factors: 64 ÷ 16 = 4, but 144 ÷ 64 = 2.25. Not exponential! Where else did we see 16, 64, 144?'})}</div>`; }
   if(s.seen==='fall') h+=`<div class="qstep ${s.eqOk?'doneStep':''}">${head(3,'Write the equation with gravity',s.eqOk)}
-    <p>Write an equation for the <b>actual</b> height <b>d</b> of the ball <b>t</b> seconds after it was fired.</p>
+    ${NB('p. 45 #2','Write an equation for the <b>actual</b> height d of the ball t seconds after it was fired. Then check it here.')}
     ${exInput('e2','d',s.eqOk?s.eq:(s.eqTry||''),s.eqOk)}
     ${s.eqOk?'':'<button class="btn" id="cE2">Check</button><button class="btn" id="hE2" style="margin-left:6px">Hint</button>'}<div class="fb ${s.eqOk?'ok':''}" id="fbE2">${s.eqOk?'✓ <b>d = 10 + 406t − 16t²</b>: the no-gravity equation, minus what gravity pulls down.':''}</div></div>`;
   if(s.eqOk) h+=`<div class="qstep">${head(4,'Think about it',false)}
-    <p>How are the two graphs alike? How are they different? <span class="small">(Your teacher can see your answer.)</span></p>
+    ${NB('p. 45 #1b','How are the two graphs alike? How are they different?')}
+    <p class="small">Optional: share your answer with your teacher here.</p>
     <textarea id="nt2" rows="3" placeholder="In the no-gravity graph I noticed ___, but in the with-gravity graph ___.">${esc(s.notice||'')}</textarea></div>
     ${nextBtn(3,'Next: Another cannonball →','to3')}`;
   P.innerHTML=h; bindKeys(P);
@@ -663,11 +672,14 @@ function draw3(t){
 function upd3(scroll){
   const s=state.s3,P=$('#p3');
   let h=`<div class="qstep ${s.matchOk?'doneStep':''}">${head(1,'What does each term mean?',s.matchOk)}
-    <p>What does each part of <b class="eq">50 + 312t − 16t²</b> tell us about the cannonball?</p>
+    ${NB('p. 45 #1','Write what <b>50</b>, <b>312t</b>, and <b>−16t²</b> tell us about the cannonball. Then match them here.')}
     ${TERMS.map(x=>`<div class="mrow"><span class="eq mterm">${x.term}</span><select data-m="${x.k}" ${s.matchOk?'disabled':''} class="${s.matchOk?'ok':''}">${MEAN.map(o=>`<option value="${o.v}" ${(s.match||{})[x.k]===o.v?'selected':''}>${o.l}</option>`).join('')}</select></div>`).join('')}
     ${s.matchOk?'':'<button class="btn" id="cM3" style="margin-top:6px">Check</button>'}<div class="fb ${s.matchOk?'ok':''}" id="fbM3">${s.matchOk?'✓ Turn on the building blocks under the graph to see how each term shapes the path.':''}</div></div>`;
   if(s.matchOk) h+=`<div class="qstep ${s.estDone?'doneStep':''}">${head(2,'Estimate first',s.estDone)}
-    <p>Before you fire: how high do you think this cannonball will go, and when will it reach the top?</p>
+    ${NB('p. 45 #2','Graph <b class="eq">d = 50 + 312t − 16t²</b> in Desmos (🧮 button at the top) with the window 0 ≤ x ≤ 25 and 0 ≤ y ≤ 2,000.')}
+    ${NB('p. 46 #3a','Describe the shape of the graph. What does it tell us about the movement of the cannonball?')}
+    ${NB('p. 46 #3b','Estimate the maximum height and when it happens.')}
+    <p>Lock in the same estimate here, then fire the cannon to see how close you were.</p>
     <div class="row"><span>Max height ≈</span><input class="num" id="estH" inputmode="decimal" value="${esc(s.estH||'')}" ${s.estDone?'readonly':''}> <span>ft</span></div>
     <div class="row"><span>at t ≈</span><input class="num" id="estT" inputmode="decimal" value="${esc(s.estT||'')}" ${s.estDone?'readonly':''}> <span>seconds</span></div>
     ${s.estDone?'':'<button class="btn primary" id="lock3" style="margin-top:8px">Lock in my estimate</button>'}
@@ -675,17 +687,20 @@ function upd3(scroll){
     ${s.fired?`<div class="reveal" style="margin-top:8px">Actual: the ball tops out at about <b>1,571 ft</b> at <b>t = 9.75 s</b>.<br>Your estimate: ${fmt(num(s.estH),0)} ft at ${fmt(num(s.estT),2)} s. You were off by about <b>${fmt(Math.abs(num(s.estH)-VY),0)} ft</b>.</div>`:''}</div>`;
   if(s.fired){
     h+=`<div class="qstep ${s.landOk?'doneStep':''}">${head(3,'Splashdown',s.landOk)}
-    <p>Use the graph (or Desmos) to estimate when the ball hits the ground, to the nearest tenth of a second.</p>
+    ${NB('p. 46 #3c','Estimate when the ball hits the ground.')}
+    <p>Check it here, to the nearest tenth of a second.</p>
     <div class="row"><span>t ≈</span><input class="num ${s.landOk?'ok':''}" id="land" inputmode="decimal" value="${esc(s.land||'')}" ${s.landOk?'readonly':''}> <span>seconds</span>${s.landOk?'':'<button class="btn" id="cL3">Check</button>'}</div>
     <div class="fb ${s.landOk?'ok':''}" id="fbL3">${s.landOk?'✓ About 19.7 seconds. Notice it\'s <b>not</b> exactly double 9.75. Why not? (It started 50 ft up!)':''}</div></div>`; }
   if(s.landOk){ const ok=s.dom==='land';
     h+=`<div class="qstep ${ok?'doneStep':''}">${head(4,'Domain',ok)}
-    <p>What domain is appropriate for this function?</p>
+    ${NB('p. 46 #4','Write the domain and <b>explain your reasoning</b>.')}
+    <p>Which domain did you write?</p>
     ${choiceRow('dom3',[{id:'all',label:'All real numbers'},{id:'ge0',label:'t ≥ 0'},{id:'land',label:'0 ≤ t ≤ 19.7'},{id:'25',label:'0 ≤ t ≤ 25'}],s.dom,'land')}
     ${fbChoice(s.dom,'land',{land:'✓ From launch (t = 0) until it hits the ground (about 19.7 s). The faded part of the graph doesn\'t make sense here.',all:'Negative time is before the launch. Does that make sense?',ge0:'After about 19.7 s the ball is on the ground. Does the equation still describe it? (Check: d would be negative!)',['25']:'25 was just the graphing window. What happens to the ball at about 19.7 s?'})}</div>`; }
   if(s.dom==='land'){ const ok=s.rng==='0max';
     h+=`<div class="qstep ${ok?'doneStep':''}">${head(5,'Range',ok)}
-    <p>What range is appropriate for this function?</p>
+    ${NB('p. 46 #5','Write the range and <b>explain your reasoning</b>.')}
+    <p>Which range did you write?</p>
     ${choiceRow('rng3',[{id:'0max',label:'0 ≤ d ≤ 1,571'},{id:'50max',label:'50 ≤ d ≤ 1,571'},{id:'ge0',label:'d ≥ 0'},{id:'2000',label:'0 ≤ d ≤ 2,000'}],s.rng,'0max')}
     ${fbChoice(s.rng,'0max',{['0max']:'✓ The lowest height is 0 (the ground) and the highest is about 1,571 ft at the top.',['50max']:'It starts at 50 ft, but where does it end up? Does the height ever drop below 50?',ge0:'Is there a highest point the ball reaches?',['2000']:'2,000 was the graphing window. Does the ball actually reach 2,000 ft?'})}</div>`; }
   if(s.rng==='0max'){
@@ -694,6 +709,7 @@ function upd3(scroll){
     <p>If the cannonball were fired at <b>800 feet per second</b>, would it reach a <b>mile</b> (5,280 ft) high? Try different launch speeds.</p>
     <label class="small" for="vs">Launch speed: <b id="vv">${v}</b> ft/s</label><input class="slider" type="range" id="vs" min="100" max="900" step="50" value="${v}">
     <div class="race"><div class="q">Equation<b class="eq" id="veq" style="font-size:1.05rem">d = 50 + ${v}t − 16t²</b></div><div class="e">Max height<b id="vmx">${fmt(mx,0)} ft</b><span class="small" id="vmi">${fmt(mx/5280,2)} miles</span></div></div>
+    ${NB('p. 47','Answer <b>Are You Ready For More?</b> and explain your reasoning.')}
     <p style="margin-top:10px">At 800 ft/s, does it reach a mile?</p>
     ${choiceRow('mile',[{id:'yes',label:'Yes'},{id:'no',label:'No'}],s.mile,'yes')}
     ${fbChoice(s.mile,'yes',{yes:'✓ It reaches about <b>10,050 ft</b>, almost 2 miles! The top is at t = 800 ÷ 32 = 25 s.',no:'Slide to 800 and look at the max height.'})}</div>`;
@@ -736,9 +752,11 @@ const CARDS=[
        {k:'zer',q:'The zeros are t = −6 and t = 6. Which one makes sense, and what does it mean?',opts:['t = 6: it hits the ground after 6 seconds','t = −6: it hit the ground 6 seconds early','Both: it lands twice'],ans:0,ok:'Only t = 6 is in the domain. That\'s when the height is 0.',no:'Is negative time in our domain?'}]},
   {id:'profit',icon:'💊',title:'Insulin profit',desc:'Profit p, in millions of dollars, from selling v million vials of insulin.',eq:'p(v) = −0.3v² + 150v',f:v=>-0.3*v*v+150*v,
    win:{xMin:-100,xMax:600,xStep:100,yMin:-20000,yMax:22000,yStep:5000,xl:'Vials sold v (millions)',yl:'Profit ($ millions)'},dom:[0,500],vtx:[250,18750],zeros:[0,500],
-   qs:[{k:'dom',q:'For what values of v is the profit positive (p(v) > 0)?',opts:['0 < v < 500','0 < v < 250','v > 250','v > 500'],ans:0,ok:'Between 0 and 500 million vials, the graph is above the axis, so the company makes a profit.',no:'Positive means <b>above</b> the horizontal axis, not going up.'},
-       {k:'ver',q:'The vertex is (250, 18,750). What does it mean?',opts:['Selling 250 million vials gives the maximum profit: $18,750 million','The company sells 18,750 million vials','The profit is $250 million'],ans:0,ok:'That\'s about $18.75 billion, the most the company can make.',no:'Which number is vials and which is profit?'},
-       {k:'zer',q:'The zeros are v = 0 and v = 500. What do they mean?',opts:['Break-even: no profit and no loss','The most profit','The company stops selling'],ans:0,ok:'At 0 and 500 million vials, profit is exactly 0.',no:'A zero is where the output (profit) is 0.'}]}
+   top:['p. 47 #1','Graph <b class="eq">p(v) = −0.3v² + 150v</b> in Desmos (🧮 button at the top) and compare it with the graph here.'],
+   qs:[{k:'dom',title:'Where is it positive?',nb:['p. 47 #2','Identify the interval where p(v) > 0 and write what it means for the company.'],q:'Which interval did you find where the profit is positive (p(v) > 0)?',opts:['0 < v < 500','0 < v < 250','v > 250','v > 500'],ans:0,ok:'Between 0 and 500 million vials, the graph is above the axis, so the company makes a profit.',no:'Positive means <b>above</b> the horizontal axis, not going up.'},
+       {k:'neg',title:'Where is it negative?',nb:['p. 47 #3','Identify the interval where p(v) < 0 and write what it means for the company.'],after:['p. 48 #4','With your partner, discuss why the profit is small when the company makes too much or too little insulin.'],q:'Which interval did you find where the profit is negative (p(v) < 0)?',opts:['v > 500','v > 250','0 < v < 500','v < 250'],ans:0,ok:'After 500 million vials, the graph is below the axis: the company <b>loses money</b>. (The graph is also below the axis when v < 0, but a company can\'t sell a negative number of vials.)',no:'Negative means <b>below</b> the horizontal axis. Look to the right of 500.'},
+       {k:'zer',title:'p(0) and p(500)',nb:['p. 48 #5','Find p(0) and p(500). Write what these values mean.'],q:'p(0) = 0 and p(500) = 0. What do these values mean?',opts:['Break-even: no profit and no loss','The most profit','The company stops selling'],ans:0,ok:'At 0 and 500 million vials, profit is exactly 0. These are the <b>zeros</b> of the function.',no:'A zero is where the output (profit) is 0.'},
+       {k:'ver',title:'Maximum profit',nb:['p. 48 #6','How many vials give the maximum profit? Explain how you know.'],q:'The vertex is (250, 18,750). What does it mean?',opts:['Selling 250 million vials gives the maximum profit: $18,750 million','The company sells 18,750 million vials','The profit is $250 million'],ans:0,ok:'That\'s about $18.75 billion, the most the company can make. (250 is halfway between the zeros, 0 and 500!)',no:'Which number is vials and which is profit?'}]}
 ];
 let g4=null;
 function buildS4(){
@@ -770,11 +788,12 @@ function draw4(){
 function upd4(scroll){
   const s=state.s4, C=CARDS[s.card||0], P=$('#p4');
   draw4();
-  let h='', prevOk=true;
+  let h=C.top?NB(C.top[0],C.top[1]):'', prevOk=true;
   C.qs.forEach((q,i)=>{ if(!prevOk) return; const key=C.id+q.k, picked=s.a[key], ok=picked===q.ans;
-    h+=`<div class="qstep ${ok?'doneStep':''}">${head(i+1,q.k==='dom'?(C.id==='profit'?'Where is it positive?':'Domain'):q.k==='ver'?'Vertex':'Zeros',ok)}<p>${q.q}</p>
+    h+=`<div class="qstep ${ok?'doneStep':''}">${head(i+1,q.title||(q.k==='dom'?'Domain':q.k==='ver'?'Vertex':'Zeros'),ok)}${q.nb?NB(q.nb[0],q.nb[1]):''}<p>${q.q}</p>
       <div class="choices">${q.opts.map((o,j)=>`<button class="choice ${picked===j?(ok?'ok':'no'):''}" data-q="${key}" data-j="${j}" ${ok?'disabled':''}>${o}</button>`).join('')}</div>
       ${picked!=null?`<div class="fb ${ok?'ok':'no'}">${ok?'✓ '+q.ok:q.no}</div>`:''}</div>`;
+    if(ok&&q.after) h+=NB(q.after[0],q.after[1]);
     prevOk=ok; });
   const allDone=CARDS.every(c=>c.qs.every(q=>s.a[c.id+q.k]===q.ans));
   const thisDone=C.qs.every(q=>s.a[C.id+q.k]===q.ans);

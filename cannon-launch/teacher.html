@@ -286,9 +286,10 @@ function v4(){
   const R=real(); if(!R.length) return V(none());
   const a=s=>((s.work.s4||{}).a)||{};
   const ok=(s,c,k)=>a(s)[c.id+k]===(k==='dom'?c.ans:0);
-  V(`<div class="card"><h2>Progress by function</h2><p class="note" style="margin:0 0 8px">Each bar = domain · vertex · zeros. Jigsaw idea: assign one function to each pair, then share out.</p><div style="overflow:auto"><table class="tbl"><thead><tr><th>Student</th>${CARDS.map(c=>`<th class="c">${c.t}</th>`).join('')}</tr></thead><tbody>
-    ${R.map(s=>`<tr><td>${nameOf(s)}</td>${CARDS.map(c=>`<td class="c"><span class="steps">${KS.map(k=>`<i class="${ok(s,c,k)?'on':''}"></i>`).join('')}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
-  <div class="grid2" style="margin-top:14px">${CARDS.map(c=>tally(`${c.t}: ${c.id==='profit'?'where is it positive?':'domain'}`,R,s=>{const v=a(s)[c.id+'dom'];return v==null?null:String(v);},c.opts.map((o,j)=>({id:String(j),label:o})),String(c.ans))).join('')}</div>`);
+  const ksOf=c=>c.id==='profit'?['dom','neg','zer','ver']:KS;
+  V(`<div class="card"><h2>Progress by function</h2><p class="note" style="margin:0 0 8px">Each bar = one question (domain · vertex · zeros; insulin profit: positive · negative · p(0) & p(500) · maximum). Jigsaw idea: assign one function to each pair, then share out.</p><div style="overflow:auto"><table class="tbl"><thead><tr><th>Student</th>${CARDS.map(c=>`<th class="c">${c.t}</th>`).join('')}</tr></thead><tbody>
+    ${R.map(s=>`<tr><td>${nameOf(s)}</td>${CARDS.map(c=>`<td class="c"><span class="steps">${ksOf(c).map(k=>`<i class="${ok(s,c,k)?'on':''}"></i>`).join('')}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
+  <div class="grid2" style="margin-top:14px">${tally('💊 Insulin profit: where is it negative?',R,s=>{const v=a(s)['profitneg'];return v==null?null:String(v);},[{id:'0',label:'v > 500'},{id:'1',label:'v > 250'},{id:'2',label:'0 < v < 500'},{id:'3',label:'v < 250'}],'0','Students who pick v > 250 are mixing up decreasing with negative.')}${CARDS.map(c=>tally(`${c.t}: ${c.id==='profit'?'where is it positive?':'domain'}`,R,s=>{const v=a(s)[c.id+'dom'];return v==null?null:String(v);},c.opts.map((o,j)=>({id:String(j),label:o})),String(c.ans))).join('')}</div>`);
 }
 /* Roster */
 function v5(){
