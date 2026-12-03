@@ -88,7 +88,7 @@ select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--lin
 .qstep{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
 .qstep.fresh{animation:pop .35s}
 .qstep.doneStep{background:#F7FBF8;border-color:#CDE9D7}
-.qstep h4 .eq{text-transform:none;letter-spacing:0;font-size:.95rem;color:var(--navy)}
+.qstep h4 .eq{text-transform:none;letter-spacing:0;font-size:1.1rem;color:var(--navy)}
 .qstep h4{margin:0 0 6px;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);display:flex;justify-content:space-between}
 .qstep h4 .ck{color:var(--good)}
 .qstep p{margin:4px 0}
@@ -149,7 +149,7 @@ svg.graph{width:100%;height:auto;display:block}
 footer a{color:var(--muted)}
 /* abc explorer */
 .cv.ghost{stroke:#9AA9BD;stroke-width:2.5;stroke-dasharray:6 5}
-.eqbig{text-align:center;margin:6px 0 2px;font-size:1.45rem}
+.eqbig{text-align:center;margin:8px 0 2px;font-size:2.1rem;font-weight:700;color:var(--navy)}
 .sls{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 .sl{display:grid;grid-template-columns:28px 1fr 52px;align-items:center;gap:10px}
 .sll{font-family:"Cambria Math",Cambria,serif;font-style:italic;font-weight:700;font-size:1.3rem;color:var(--navy);text-align:center}
@@ -204,6 +204,26 @@ footer a{color:var(--muted)}
 #calc .grip{position:absolute;right:2px;bottom:0;font-size:12px;color:#8FA6B8;pointer-events:none}
 @media (max-width:560px){#calc{left:8px!important;right:8px!important;top:auto!important;bottom:8px!important;width:auto!important;height:62vh!important;resize:none}}
 [hidden]{display:none!important}
+.split .panel .skgrid{grid-template-columns:1fr}
+.split .panel .skgraph{max-width:520px;margin:0 auto}
+/* big equations */
+.bigeq{font-family:"Cambria Math",Cambria,serif;font-size:1.8rem;font-weight:700;color:var(--navy);text-align:center;background:#F4F8FC;border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin:8px 0 6px}
+.chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.chip{font-family:"Cambria Math",Cambria,serif;font-weight:700;font-size:1.1rem;border-radius:999px;padding:2px 14px}
+.chip.ca{background:#FFE3CF;color:#B44A00}.chip.cb{background:#DCEBF8;color:#1F5F8F}.chip.cc{background:#DDF2E5;color:#17794A}
+.qstep p .eq,.qstep p b.eq{font-size:1.18em}
+.mrow .eq{font-size:1.3rem;font-weight:700}
+.choice.eq2{font-size:1.25rem}
+/* show me how */
+.howwrap{margin-top:6px}
+.howbtn{background:#FFF8E6;border:1.5px solid #E8B84A;color:#7A5600;border-radius:999px;padding:5px 14px;font:700 .88rem/1.2 inherit;font-family:inherit;cursor:pointer}
+.howbtn:hover{background:#FFEFC7}
+.how{margin-top:6px;background:#FFFDF6;border:1px solid #F1D79A;border-radius:10px;padding:8px 12px;font-size:.92rem;animation:pop .25s}
+.howeq{font-family:"Cambria Math",Cambria,serif;font-size:1.3rem;font-weight:700;color:var(--navy);margin:4px 0;overflow-x:auto}
+.sub{color:#D35400;background:#FFE3CF;border-radius:5px;padding:0 3px}
+.howtip{color:var(--muted);font-size:.85rem}
+.exbox{background:#EEF6FD;border:1px solid #BFDDF4;border-radius:10px;padding:8px 12px;font-size:.92rem;margin:6px 0 4px;line-height:1.5}
+.exbox .howeq{font-size:1.15rem}
 </style>
 </head>
 <body>
@@ -503,6 +523,9 @@ Object.values(VB).forEach(P=>{ P.f=x=>P.a*x*x+P.b*x; P.vx=-P.b/(2*P.a); P.vy=P.f
 const vb=id=>{ state.k[id]=state.k[id]||{fac:null,z:['',''],zOk:false,vx:'',vxOk:false,vy:'',vyOk:false,dir:null,miss:{},flip:0,half:0}; return state.k[id]; };
 const vbDone=id=>{const s=vb(id),P=VB[id];return s.fac==='ok'&&s.zOk&&s.vxOk&&s.vyOk&&s.dir===P.dir;};
 const vgraphs={};
+const abcChips=(a,b,c)=>`<div class="chips"><span class="chip ca">a = ${fm(a)}</span><span class="chip cb">b = ${fm(b)}</span><span class="chip cc">c = ${fm(c)}</span></div>`;
+const VBEX={s2a:'For <b class="eq">y = x² + 4x</b>, the vertex x is −2. Swap every x for −2:<div class="howeq">y = (−2)² + 4(−2) = 4 − 8 = −4</div>So that vertex is (−2, −4). Now do the same with your equation!',
+  s3a:'For <b class="eq">y = 3x² − 6x</b>, the vertex x is 1. Swap every x for 1:<div class="howeq">y = 3(1)² − 6(1) = 3 − 6 = −3</div>So that vertex is (1, −3). Now do the same with your equation!'};
 function drawVB(id){
   const P=VB[id], s=vb(id), g=vgraphs[id]; if(!g) return;
   let gd='',c='',p='',l='';
@@ -519,7 +542,8 @@ function vbCard(id,n,{workbook=''}={}){
   const P=VB[id], s=vb(id), done=vbDone(id), fOk=s.fac==='ok';
   const step=(num,title,ok,body,open)=>!open?'':`<div class="sstep ${ok?'ok':''}"><div class="snum">${ok?'✓':num}</div><div class="sbody"><b>${title}</b>${body}</div></div>`;
   const facOpts=shuffledIdx(P.facs.length,'fac'+id).map(i=>P.facs[i]);
-  let h=`<div class="qstep wide ${done?'doneStep':''}" id="card_${id}">${head(n,`Graph <span class="eq">${P.lab}</span> · ${P.page}`,done)}
+  let h=`<div class="qstep wide ${done?'doneStep':''}" id="card_${id}">${head(n,`Find the vertex · ${P.page}`,done)}
+    <div class="bigeq">${P.lab}</div>${id==='s2a'||id==='s3a'?abcChips(P.a,P.b,0):''}
     ${workbook?WB(P.page,workbook):''}
     <div class="skgrid"><div><div id="vg_${id}" class="skgraph"></div></div><div class="steps">`;
   h+=step(1,'Factor out x',fOk,`<div class="small">Which is the factored form of ${P.lab.split('=')[1].trim()}?</div>
@@ -530,7 +554,7 @@ function vbCard(id,n,{workbook=''}={}){
   h+=step(3,'Vertex x',s.vxOk,`<div class="small">Halfway between the zeros.</div>
     <div class="row">x = ${numIn('vx_'+id,s.vxOk?P.vx:s.vx,s.vxOk)} ${s.vxOk?'':`<button class="btn" data-vb="${id}" data-st="vx">Check</button>`}</div><div class="fb ${s.vxOk?'ok':''}" id="fbv_vx_${id}">${s.vxOk?`✓ (${fm(P.zeros[0])} + ${fm(P.zeros[1])}) ÷ 2 = ${fm(P.vx)}`:''}</div>`,s.zOk);
   h+=step(4,'Vertex y',s.vyOk,`<div class="small">Plug x = ${fm(P.vx)} into the equation. <span class="muted2">(Tip: type the whole calculation in the box.)</span></div>
-    <div class="row">y = ${numIn('vy_'+id,s.vyOk?P.vy:s.vy,s.vyOk,110)} ${s.vyOk?'':`<button class="btn" data-vb="${id}" data-st="vy">Check</button>`}</div><div class="fb" id="fbv_vy_${id}"></div>`,s.vxOk);
+    <div class="row">y = ${numIn('vy_'+id,s.vyOk?P.vy:s.vy,s.vyOk,110)} ${s.vyOk?'':`<button class="btn" data-vb="${id}" data-st="vy">Check</button>`}</div>${s.vyOk?'':(VBEX[id]?exBox(VBEX[id]):'')+howBtn('vy_'+id,'y',P.lab.split('=')[1].trim(),{v:P.vx})}<div class="fb" id="fbv_vy_${id}"></div>`,s.vxOk);
   h+=step(5,'Up or down?',s.dir===P.dir,`<div class="small">Look at a, the coefficient of x².</div>
     <div class="choices">${[['up','∪ Opens up'],['down','∩ Opens down']].map(([v,l])=>`<button class="choice ${s.dir===v?(v===P.dir?'ok':'no'):''}" data-vbdir="${id}" data-v="${v}" ${s.dir===P.dir?'disabled':''}>${l}</button>`).join('')}</div>
     <div class="fb ${s.dir?(s.dir===P.dir?'ok':'no'):''}">${s.dir?(s.dir===P.dir?`✓ a = ${fm(P.a)} is ${P.a>0?'positive':'negative'}, so it opens ${P.dir}.`:`What is the sign of a = ${fm(P.a)}?`):''}</div>`,s.vyOk);
@@ -640,7 +664,7 @@ function upd3(scrollId){
   if(prev){ h+=cq('d2',n++,'Zeros','Set each factor of <b class="eq">x(ax + b)</b> equal to 0. The zeros are…',[{id:'ok',label:'0 and −b/a'},{id:'p',label:'0 and b/a'},{id:'nb',label:'0 and −b'}],'ok',{ok:'✓ ax + b = 0 → ax = −b → x = −b/a.',p:'Solve ax + b = 0 carefully: subtract b first. What sign does it have?',nb:'Solve ax + b = 0: after subtracting b, you still need to divide by a.'}); prev=Q('d2')==='ok'; }
   if(prev){ h+=cq('d3',n++,'Vertex x','The vertex is halfway between 0 and −b/a. So the vertex x is…',[{id:'ok',label:'−b / 2a'},{id:'h',label:'−b / 2'},{id:'ba',label:'−b / a'}],'ok',{ok:'✓ (0 + −b/a) ÷ 2 = −b/2a. This works for every a, including a = 1 (−b/2) and a = −1 (b/2)!',h:'That was the a = 1 rule. Divide −b/a by 2: what do you get?',ba:'−b/a is the other zero. The vertex is halfway between 0 and −b/a.'}); prev=Q('d3')==='ok'; }
   if(prev){ const ok=Q('d4Ok');
-    h+=qcard('d4',n++,'Test the formula',`<p>Use <b>x = −b / 2a</b> on <b class="eq">y = 2x² − 12x</b> from earlier.</p><div class="row">x = ${numIn('d4in',ok?3:Q('d4in'),ok,140)} ${ok?'':'<button class="btn" id="cD4">Check</button>'}</div><div class="fb ${ok?'ok':''}" id="fbD4">${ok?'✓ −(−12) ÷ (2 · 2) = 12 ÷ 4 = 3, the same vertex x you found from the zeros.':''}</div>`,ok); prev=ok; }
+    h+=qcard('d4',n++,'Test the formula',`<div class="bigeq">y = 2x² − 12x</div><p>Use <b>x = −b / 2a</b> on this equation from earlier.</p><div class="row">x = ${numIn('d4in',ok?3:Q('d4in'),ok,140)} ${ok?'':'<button class="btn" id="cD4">Check</button>'}</div><div class="fb ${ok?'ok':''}" id="fbD4">${ok?'✓ −(−12) ÷ (2 · 2) = 12 ÷ 4 = 3, the same vertex x you found from the zeros.':''}</div>`,ok); prev=ok; }
   if(prev){ unlock(4); h+=nextBtn(4,'Next: Add c, match, and cool-down →','to4'); }
   P.innerHTML=h; mountVB(['s3a','s3b']);
   bindChoices(P,null,upd3); bindVB(P,upd3);
@@ -670,14 +694,14 @@ function upd4(scrollId){
   h+=cq('c4same',n++,'Does <span class="eq">−b/2a</span> still work? · p. 119','The graph shows <b class="eq">y = x² + 8x + c</b>. Move c. What happens to the vertex x?',[{id:'same',label:'It stays at x = −4, so −b/2a still works'},{id:'moves',label:'It moves left and right, so the formula breaks'},{id:'c',label:'It becomes −c/2a'}],'same',{same:'✓ Changing c only slides the graph up or down, so the vertex x stays at −8 ÷ (2 · 1) = −4.',moves:'Watch the orange vertex dot closely as you move c. Does it go sideways?',c:'Watch the orange dot. Does c change the vertex x at all?'});
   prev=Q('c4same')==='same';
   if(prev){ const ok=Q('v4Ok');
-    h+=qcard('v4',n++,'Vertex of <span class="eq">y = x² + 8x + 3</span>',`<p>Use −b/2a for x, then plug it in for y.</p><div class="row">vertex ( ${numIn('v4x',ok?-4:Q('v4x'),ok,80)} , ${numIn('v4y',ok?-13:Q('v4y'),ok,110)} ) ${ok?'':'<button class="btn" id="cV4">Check</button>'}</div><div class="fb ${ok?'ok':''}" id="fbV4">${ok?'✓ x = −8 ÷ 2 = −4, and y = 16 − 32 + 3 = −13.':''}</div>`,ok); prev=ok; }
+    h+=qcard('v4',n++,'Vertex of <span class="eq">y = x² + 8x + 3</span>',`<div class="bigeq">y = x² + 8x + 3</div>${abcChips(1,8,3)}<p>Use −b/2a for x. Then plug your x back into the equation to find y.</p><div class="row">vertex ( ${numIn('v4x',ok?-4:Q('v4x'),ok,80)} , ${numIn('v4y',ok?-13:Q('v4y'),ok,110)} ) ${ok?'':'<button class="btn" id="cV4">Check</button>'}</div>${ok?'':howBtn('v4','y','x² + 8x + 3',{from:'v4x',label:'Show me how to find y'})}<div class="fb ${ok?'ok':''}" id="fbV4">${ok?'✓ x = −8 ÷ 2 = −4, and y = 16 − 32 + 3 = −13.':''}</div>`,ok); prev=ok; }
   if(prev){ const mg=MG(), M=Q('match')||{}, mOk=Q('matchOk');
     const gr=mg.map(m=>`<div class="mg"><div class="mgL">${m.L}</div><div id="mg_${m.L}"></div></div>`).join('');
     const rows=MF.map(f=>`<div class="mrow"><span class="eq">${f.lab}</span><span class="choices">${['A','B','C'].map(L=>`<button class="choice small ${M[f.id]===L?(mOk?'ok':'on'):''}" data-m="${f.id}" data-v="${L}" ${mOk?'disabled':''}>${L}</button>`).join('')}</span></div>`).join('');
     h+=qcard('match',n++,'Match each equation to its graph · Cool-down',`${WB('Cool-down','Match each equation and explain how you know. Then check here.')}<div class="mgrid">${gr}</div>${rows}${mOk?'':'<button class="btn" id="cM" style="margin-top:8px">Check</button>'}<div class="fb ${mOk?'ok':''}" id="fbM">${mOk?'✓ f passes through (0, 0) with vertex x = −2; g opens down with y-intercept 3; h is wide with y-intercept −2.':''}</div>`,mOk); prev=mOk; }
   if(prev){ h+=cq('gdown',n++,'Opens downward','Which part of <b class="eq">g(x) = −x² + 2x + 3</b> tells us the graph opens downward?',[{id:'a',label:'The − in front of x² (a = −1)'},{id:'c',label:'The + 3'},{id:'b',label:'The + 2x'}],'a',{a:'✓ a is negative, so the graph opens downward.',c:'The 3 is the y-intercept. Which coefficient controls up or down?',b:'b slides the vertex. Which coefficient controls up or down?'}); prev=Q('gdown')==='a'; }
   if(prev){ const ok=Q('kOk');
-    h+=qcard('kv',n++,'Vertex of <span class="eq">k(x) = x² − 8x</span> · Cool-down',`<div class="row">vertex ( ${numIn('kx',ok?4:Q('kx'),ok,80)} , ${numIn('ky',ok?-16:Q('ky'),ok,110)} ) ${ok?'':'<button class="btn" id="cK">Check</button>'}</div><div class="fb ${ok?'ok':''}" id="fbK">${ok?'✓ x = −(−8) ÷ (2 · 1) = 4, and k(4) = 16 − 32 = −16.':''}</div>`,ok); prev=ok; }
+    h+=qcard('kv',n++,'Vertex of <span class="eq">k(x) = x² − 8x</span> · Cool-down',`<div class="bigeq">k(x) = x² − 8x</div><div class="row">vertex ( ${numIn('kx',ok?4:Q('kx'),ok,80)} , ${numIn('ky',ok?-16:Q('ky'),ok,110)} ) ${ok?'':'<button class="btn" id="cK">Check</button>'}</div>${ok?'':howBtn('kv','k(#)','x² − 8x',{from:'kx',label:'Show me how to find y'})}<div class="fb ${ok?'ok':''}" id="fbK">${ok?'✓ x = −(−8) ÷ (2 · 1) = 4, and k(4) = 16 − 32 = −16.':''}</div>`,ok); prev=ok; }
   if(prev) h+=`<div class="celebrate">🎉 <b>You did it!</b> In <b>y = ax² + bx + c</b>: <b>a</b> sets the direction and width, <b>c</b> is the y-intercept, and the vertex is at <b>x = −b / 2a</b>.</div>`;
   P.innerHTML=h;
   if($('#mg_A')){ MG().forEach(m=>{ const f=MF.find(z=>z.id===m.id), g=Graph($('#mg_'+m.L),{xMin:-5,xMax:5,yMin:-6,yMax:6,xStep:1,yStep:2,W:300,H:240}); g.layer('curves').innerHTML=`<path class="cv o" d="${g.path(f.fn)}"/>`; }); }
@@ -697,6 +721,25 @@ function upd4(scrollId){
     fbSet('fbK','no',!close(x,4)?(close(x,-4)?'Here b = −8, so −b = 8. Try again.':'x = −b / 2a = −(−8) / (2 · 1).'):'Plug x = 4 into x² − 8x.'); };
   if(scrollId) scrollCard(scrollId);
 }
+
+/* ---------- "Show me how" plug-in helper ---------- */
+const howVal=v=>String(+(+v).toFixed(4)).replace('-','−');
+function subHTML(expr,v,vr){ const val=howVal(v); let o='';
+  for(let i=0;i<expr.length;i++){ const ch=expr[i], pv=expr[i-1]||'', nx=expr[i+1]||'';
+    if(ch===vr&&!/[A-Za-z]/.test(pv)&&!/[A-Za-z]/.test(nx)){ const bare=pv==='('&&nx===' '; o+=`<span class="sub">${bare?val:'('+val+')'}</span>`; }
+    else o+=ch==='<'?'&lt;':ch==='&'?'&amp;':ch; }
+  return o; }
+function howBtn(key,lhs,expr,opt={}){ const vr=opt.vr||'x';
+  return `<div class="howwrap"><button type="button" class="howbtn" data-how="${key}" data-lhs="${esc(lhs)}" data-expr="${esc(expr)}" data-vr="${vr}" data-label="${esc(opt.label||'Show me how')}" ${opt.v!=null?`data-v="${opt.v}"`:''} ${opt.from?`data-from="${opt.from}"`:''}>💡 ${esc(opt.label||'Show me how')}</button><div class="how" id="how_${key}" hidden></div></div>`; }
+const exBox=html=>`<div class="exbox">📘 <b>Example:</b> ${html}</div>`;
+document.addEventListener('click',e=>{ const b=e.target.closest('.howbtn'); if(!b) return; const d=document.getElementById('how_'+b.dataset.how); if(!d) return;
+  if(!d.hidden){ d.hidden=true; b.textContent='💡 '+b.dataset.label; return; }
+  const vr=b.dataset.vr; let v=b.dataset.v!=null?+b.dataset.v:NaN;
+  if(b.dataset.from){ const el=document.getElementById(b.dataset.from); v=el&&el.value.trim()!==''?num(el.value):NaN; }
+  const lhs=b.dataset.lhs.includes('#')?b.dataset.lhs.replace('#',`<span class="sub">${howVal(v)}</span>`):b.dataset.lhs;
+  d.innerHTML=isFinite(v)?`Swap every <b>${vr}</b> for <span class="sub">${howVal(v)}</span>:<div class="howeq">${lhs} = ${subHTML(b.dataset.expr,v,vr)}</div><div class="howtip">Now do the arithmetic, or type this whole line in the box (use ^ for squared).</div>`
+    :`First find <b>${vr}</b> and type it in its box. Then click <b>Show me how</b> again and I'll plug it in for you.`;
+  d.hidden=false; b.textContent='💡 Hide'; });
 
 (function boot(){
   if(teacherAll) return startSolo();

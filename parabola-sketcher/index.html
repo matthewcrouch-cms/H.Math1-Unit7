@@ -184,6 +184,16 @@ footer a{color:var(--muted)}
 #calc .grip{position:absolute;right:2px;bottom:0;font-size:12px;color:#8FA6B8;pointer-events:none}
 @media (max-width:560px){#calc{left:8px!important;right:8px!important;top:auto!important;bottom:8px!important;width:auto!important;height:62vh!important;resize:none}}
 [hidden]{display:none!important}
+/* show me how */
+.howwrap{margin-top:6px}
+.howbtn{background:#FFF8E6;border:1.5px solid #E8B84A;color:#7A5600;border-radius:999px;padding:5px 14px;font:700 .88rem/1.2 inherit;font-family:inherit;cursor:pointer}
+.howbtn:hover{background:#FFEFC7}
+.how{margin-top:6px;background:#FFFDF6;border:1px solid #F1D79A;border-radius:10px;padding:8px 12px;font-size:.92rem;animation:pop .25s}
+.howeq{font-family:"Cambria Math",Cambria,serif;font-size:1.3rem;font-weight:700;color:var(--navy);margin:4px 0;overflow-x:auto}
+.sub{color:#D35400;background:#FFE3CF;border-radius:5px;padding:0 3px}
+.howtip{color:var(--muted);font-size:.85rem}
+.exbox{background:#EEF6FD;border:1px solid #BFDDF4;border-radius:10px;padding:8px 12px;font-size:.92rem;margin:6px 0 4px;line-height:1.5}
+.exbox .howeq{font-size:1.15rem}
 </style>
 </head>
 <body>
@@ -428,6 +438,8 @@ const SK={
 };
 const fm=n=>fmt(n).replace('-','−');
 const plug=(lab,v)=>lab.split('=')[1].trim().replace(/x/g,`(${fm(v)})`).replace(/\(\(([−\d.]+)\)/g,'($1');
+const skL=P=>{ const l=P.lab.split('=')[0].trim(); return l.includes('(x)')?l.replace('(x)','(#)'):l; };
+const SKEX='For <b class="eq">y = (x − 1)(x + 5)</b>, the vertex x is −2. Swap every x for −2:<div class="howeq">y = (−2 − 1)(−2 + 5) = (−3)(3) = −9</div>So that vertex is (−2, −9). Now do the same with your function!';
 const sk=id=>{ state.k[id]=state.k[id]||{z:['',''],zOk:false,vx:'',vxOk:false,vy:'',vyOk:false,yi:'',yiOk:false,dir:null,miss:{},flip:0}; return state.k[id]; };
 const skDone=id=>{const s=sk(id);return s.zOk&&s.vxOk&&s.vyOk&&s.yiOk&&s.dir===SK[id].dir;};
 const graphs={};
@@ -456,9 +468,9 @@ function sketchCard(id,n,{workbook=false}={}){
   h+=step('vx',2,'Vertex x',s.vxOk,`<div class="small">Midpoint of the zeros: add them, then ÷ 2.</div>
       <div class="row">x = ${numIn('vx_'+id,s.vxOk?P.vx:s.vx,s.vxOk)} ${s.vxOk?'':`<button class="btn" data-sk="${id}" data-st="vx">Check</button>`}</div><div class="fb" id="fb_vx_${id}"></div>`,s.zOk);
   h+=step('vy',3,'Vertex y',s.vyOk,`<div class="small">Plug x = ${fm(P.vx)} into ${P.lab.split('=')[0].trim()}. <span class="muted2">(Tip: type the whole calculation in the box.)</span></div>
-      <div class="row">y = ${numIn('vy_'+id,s.vyOk?P.vy:s.vy,s.vyOk,110)} ${s.vyOk?'':`<button class="btn" data-sk="${id}" data-st="vy">Check</button>`}</div><div class="fb" id="fb_vy_${id}"></div>`,s.vxOk);
+      <div class="row">y = ${numIn('vy_'+id,s.vyOk?P.vy:s.vy,s.vyOk,110)} ${s.vyOk?'':`<button class="btn" data-sk="${id}" data-st="vy">Check</button>`}</div>${s.vyOk?'':(id==='a2f'?exBox(SKEX):'')+howBtn('vy_'+id,skL(P),P.lab.split('=')[1].trim(),{v:P.vx})}<div class="fb" id="fb_vy_${id}"></div>`,s.vxOk);
   h+=step('yi',4,'y-intercept',s.yiOk,`<div class="small">Plug in x = 0.</div>
-      <div class="row">y = ${numIn('yi_'+id,s.yiOk?P.yi:s.yi,s.yiOk,110)} ${s.yiOk?'':`<button class="btn" data-sk="${id}" data-st="yi">Check</button>`}</div><div class="fb" id="fb_yi_${id}"></div>`,s.vyOk);
+      <div class="row">y = ${numIn('yi_'+id,s.yiOk?P.yi:s.yi,s.yiOk,110)} ${s.yiOk?'':`<button class="btn" data-sk="${id}" data-st="yi">Check</button>`}</div>${s.yiOk?'':howBtn('yi_'+id,skL(P),P.lab.split('=')[1].trim(),{v:0})}<div class="fb" id="fb_yi_${id}"></div>`,s.vyOk);
   h+=step('dir',5,'Up or down?',s.dir===P.dir,`<div class="small">Multiply the x-coefficients of the factors.</div>
       <div class="choices">${[['up','∪ Opens up'],['down','∩ Opens down']].map(([v,l])=>`<button class="choice ${s.dir===v?(v===P.dir?'ok':'no'):''}" data-skdir="${id}" data-v="${v}" ${s.dir===P.dir?'disabled':''}>${l}</button>`).join('')}</div>
       <div class="fb ${s.dir?(s.dir===P.dir?'ok':'no'):''}">${s.dir?(s.dir===P.dir?`✓ ${dirWhy(P)}`:dirHint(P)):''}</div>`,s.yiOk);
@@ -515,7 +527,7 @@ function upd1(scrollId){
   const box=(k)=>`<label class="lv"><b>${k} =</b> ${numIn('w_'+k,ok?{a:-1.6,b:0,c:2,d:0,e:0,f:-3.2}[k]:v[k],ok,80)}</label>`;
   let h=`<div class="qstep ${ok?'doneStep':''}" id="card_w1">${head(1,'Find the coordinates · p. 91',ok)}
     ${WB('p. 91','Find a, b, c, d, e, and f and explain your reasoning. Then check here.')}
-    <div class="lvgrid">${['a','b','c','d','e','f'].map(box).join('')}</div>
+    <div class="lvgrid">${['a','b','c','d','e','f'].map(box).join('')}</div>${ok?'':howBtn('wf','w(#)','(x + 1.6)(x − 2)',{v:0,label:'Show me how (f)'})}
     ${ok?'':'<button class="btn" id="cW1" style="margin-top:8px">Check</button>'}<div class="fb ${ok?'ok':''}" id="fbW1">${ok?'✓ b, d, and e are 0: x-intercepts have y = 0, and the y-intercept has x = 0. f = w(0) = (1.6)(−2) = −3.2.':''}</div></div>`;
   if(ok){ const pk=Q('w1why'), good='zero';
     h+=`<div class="qstep ${pk===good?'doneStep':''}" id="card_w2">${head(2,'Why is a = −1.6, not 1.6?',pk===good)}
@@ -561,7 +573,7 @@ function upd2(scrollId){
         ${F.std?`<div class="forms"><span class="eq">${F.std}</span><span class="small">standard</span></div>`:''}<div class="forms"><span class="eq">${F.fac}</span><span class="small">factored</span></div>
         <div class="row">x-intercept(s): x = ${numIn('xi0_'+F.id,ok?F.xi[0]:v.x0,ok,76)} ${F.xi.length>1||!ok?`and x = ${numIn('xi1_'+F.id,ok?(F.xi[1]??''):v.x1,ok,76)}`:''}</div>
         ${F.xi.length===1&&!ok?'<div class="small">Only one? Leave the second box blank.</div>':''}
-        <div class="row">y-intercept: y = ${numIn('yi_a1'+F.id,ok?F.yi:v.y,ok,76)}</div>
+        <div class="row">y-intercept: y = ${numIn('yi_a1'+F.id,ok?F.yi:v.y,ok,76)}</div>${ok?'':howBtn('a1y_'+F.id,F.name+'(#)',F.std||F.fac,{v:0,label:'Show me how (y-intercept)'})}
         ${ok?'':`<button class="btn" data-a1="${F.id}">Check</button>`}<div class="fb ${ok?'ok':''}" id="fb_a1${F.id}">${ok?a1Why(F):''}</div>
       </div><div>${ok?`<div id="ga1_${F.id}"></div>`:'<div class="ghost">The graph appears when your answers are right.</div>'}</div></div></div>`;
     prev=ok; });
@@ -648,9 +660,9 @@ function upd4(scrollId){
   h+=q('bland',1,'When does it land?',`<p>Player B's ball hits the ground when g(t) = 0. Which zero makes sense?</p>
     <div class="row">t = ${numIn('bland',L?4:Q('bland'),L)} seconds ${L?'':'<button class="btn" id="cBL">Check</button>'}</div><div class="fb ${L?'ok':''}" id="fbBL">${L?'✓ t = 4. The other zero, t = −1/16, is before the ball was hit, so it\'s outside the domain.':''}</div>`,L);
   if(L) h+=q('bhit',2,'Height when hit',`<p>How high was the ball when it was hit (t = 0)?</p>
-    <div class="row">g(0) = ${numIn('bhit',H?4:Q('bhit'),H)} feet ${H?'':'<button class="btn" id="cBH">Check</button>'}</div><div class="fb ${H?'ok':''}" id="fbBH">${H?'✓ (−1)(−4) = 4 ft, about the height of a bat swing.':''}</div>`,H);
+    <div class="row">g(0) = ${numIn('bhit',H?4:Q('bhit'),H)} feet ${H?'':'<button class="btn" id="cBH">Check</button>'}</div>${H?'':howBtn('bhit','g(#)','(−16t − 1)(t − 4)',{v:0,vr:'t'})}<div class="fb ${H?'ok':''}" id="fbBH">${H?'✓ (−1)(−4) = 4 ft, about the height of a bat swing.':''}</div>`,H);
   if(H) h+=q('bmax',3,'Maximum height',`<p>The vertex is halfway between the zeros, −1/16 and 4. Find the time and the maximum height (round to the nearest whole foot).</p>
-    <div class="row">t ≈ ${numIn('bmt',M?1.97:Q('bmt'),M,80)} s, &nbsp; height ≈ ${numIn('bmh',M?66:Q('bmh'),M,80)} ft ${M?'':'<button class="btn" id="cBM">Check</button>'}</div><div class="fb ${M?'ok':''}" id="fbBM">${M?'✓ t = (−1/16 + 4) ÷ 2 ≈ 1.97 s, and g(1.97) ≈ 66 ft.':''}</div>`,M);
+    <div class="row">t ≈ ${numIn('bmt',M?1.97:Q('bmt'),M,80)} s, &nbsp; height ≈ ${numIn('bmh',M?66:Q('bmh'),M,80)} ft ${M?'':'<button class="btn" id="cBM">Check</button>'}</div>${M?'':howBtn('bmh','g(#)','(−16t − 1)(t − 4)',{from:'bmt',vr:'t',label:'Show me how to find the height'})}<div class="fb ${M?'ok':''}" id="fbBM">${M?'✓ t = (−1/16 + 4) ÷ 2 ≈ 1.97 s, and g(1.97) ≈ 66 ft.':''}</div>`,M);
   if(M) h+=q('bcmp',4,'Compare with Player A',`<p>In your workbook, Player A's ball lands at about <b>t = 5</b>. Whose ball stayed in flight longer?</p>
     ${choiceRow('bcmp',[{id:'A',label:'Player A'},{id:'B',label:'Player B'}],C,'A')}
     ${fbChoice(C,'A',{A:'✓ Player A\'s ball lands at about 5 seconds, and Player B\'s lands at 4 seconds. Now compare the maximum heights using Player A\'s graph in your workbook.',B:'Player B\'s ball lands at t = 4. Player A\'s lands at about t = 5. Which is later?'})}`,C==='A');
@@ -669,6 +681,25 @@ function upd4(scrollId){
   bindSketch(P,(id)=>upd4(id));
   if(scrollId) scrollCard(scrollId);
 }
+
+/* ---------- "Show me how" plug-in helper ---------- */
+const howVal=v=>String(+(+v).toFixed(4)).replace('-','−');
+function subHTML(expr,v,vr){ const val=howVal(v); let o='';
+  for(let i=0;i<expr.length;i++){ const ch=expr[i], pv=expr[i-1]||'', nx=expr[i+1]||'';
+    if(ch===vr&&!/[A-Za-z]/.test(pv)&&!/[A-Za-z]/.test(nx)){ const bare=pv==='('&&nx===' '; o+=`<span class="sub">${bare?val:'('+val+')'}</span>`; }
+    else o+=ch==='<'?'&lt;':ch==='&'?'&amp;':ch; }
+  return o; }
+function howBtn(key,lhs,expr,opt={}){ const vr=opt.vr||'x';
+  return `<div class="howwrap"><button type="button" class="howbtn" data-how="${key}" data-lhs="${esc(lhs)}" data-expr="${esc(expr)}" data-vr="${vr}" data-label="${esc(opt.label||'Show me how')}" ${opt.v!=null?`data-v="${opt.v}"`:''} ${opt.from?`data-from="${opt.from}"`:''}>💡 ${esc(opt.label||'Show me how')}</button><div class="how" id="how_${key}" hidden></div></div>`; }
+const exBox=html=>`<div class="exbox">📘 <b>Example:</b> ${html}</div>`;
+document.addEventListener('click',e=>{ const b=e.target.closest('.howbtn'); if(!b) return; const d=document.getElementById('how_'+b.dataset.how); if(!d) return;
+  if(!d.hidden){ d.hidden=true; b.textContent='💡 '+b.dataset.label; return; }
+  const vr=b.dataset.vr; let v=b.dataset.v!=null?+b.dataset.v:NaN;
+  if(b.dataset.from){ const el=document.getElementById(b.dataset.from); v=el&&el.value.trim()!==''?num(el.value):NaN; }
+  const lhs=b.dataset.lhs.includes('#')?b.dataset.lhs.replace('#',`<span class="sub">${howVal(v)}</span>`):b.dataset.lhs;
+  d.innerHTML=isFinite(v)?`Swap every <b>${vr}</b> for <span class="sub">${howVal(v)}</span>:<div class="howeq">${lhs} = ${subHTML(b.dataset.expr,v,vr)}</div><div class="howtip">Now do the arithmetic, or type this whole line in the box (use ^ for squared).</div>`
+    :`First find <b>${vr}</b> and type it in its box. Then click <b>Show me how</b> again and I'll plug it in for you.`;
+  d.hidden=false; b.textContent='💡 Hide'; });
 
 (function boot(){
   if(teacherAll) return startSolo();

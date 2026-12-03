@@ -158,6 +158,16 @@ footer a{color:var(--muted)}
 #calc .grip{position:absolute;right:2px;bottom:0;font-size:12px;color:#8FA6B8;pointer-events:none}
 @media (max-width:560px){#calc{left:8px!important;right:8px!important;top:auto!important;bottom:8px!important;width:auto!important;height:62vh!important;resize:none}}
 [hidden]{display:none!important}
+/* show me how */
+.howwrap{margin-top:6px}
+.howbtn{background:#FFF8E6;border:1.5px solid #E8B84A;color:#7A5600;border-radius:999px;padding:5px 14px;font:700 .88rem/1.2 inherit;font-family:inherit;cursor:pointer}
+.howbtn:hover{background:#FFEFC7}
+.how{margin-top:6px;background:#FFFDF6;border:1px solid #F1D79A;border-radius:10px;padding:8px 12px;font-size:.92rem;animation:pop .25s}
+.howeq{font-family:"Cambria Math",Cambria,serif;font-size:1.3rem;font-weight:700;color:var(--navy);margin:4px 0;overflow-x:auto}
+.sub{color:#D35400;background:#FFE3CF;border-radius:5px;padding:0 3px}
+.howtip{color:var(--muted);font-size:.85rem}
+.exbox{background:#EEF6FD;border:1px solid #BFDDF4;border-radius:10px;padding:8px 12px;font-size:.92rem;margin:6px 0 4px;line-height:1.5}
+.exbox .howeq{font-size:1.15rem}
 </style>
 </head>
 <body>
@@ -712,7 +722,7 @@ function upd4(scroll){
   if(s.path==='no') h+=`<div class="qstep ${s.cd2Ok?'doneStep':''}">${head(5,'Your turn',s.cd2Ok)}
     <p>An object is dropped from a height of <b>906 feet</b>.</p>
     <p class="small" style="margin-top:6px">a) What is its height 2 seconds after it is dropped?</p>
-    <div class="row"><input class="num ${s.cd1Ok?'ok':''}" id="cd1" inputmode="decimal" value="${esc(s.cd1Ok?842:s.cd1)}" ${s.cd1Ok?'readonly':''}> <span>ft</span>${s.cd1Ok?'':'<button class="btn" id="cC1">Check</button>'}</div>
+    <div class="row"><input class="num ${s.cd1Ok?'ok':''}" id="cd1" inputmode="decimal" value="${esc(s.cd1Ok?842:s.cd1)}" ${s.cd1Ok?'readonly':''}> <span>ft</span>${s.cd1Ok?'':'<button class="btn" id="cC1">Check</button>'}</div>${s.cd1Ok?'':howBtn('cd1','height','906 − 16t²',{v:2,vr:'t'})}
     <div class="fb ${s.cd1Ok?'ok':''}" id="fbC1">${s.cd1Ok?'✓ 906 − 16 × 2² = 906 − 64 = 842 ft.':''}</div>
     ${s.cd1Ok?`<p class="small" style="margin-top:10px">b) Write a function for its height h after t seconds.</p>${exInput('eC2','h',s.cd2Ok?s.cd2:(s.cd2Try||''),s.cd2Ok)}
       ${s.cd2Ok?'':'<button class="btn" id="cC2">Check</button>'}<div class="fb ${s.cd2Ok?'ok':''}" id="fbC2">${s.cd2Ok?'✓ h = 906 − 16t²':''}</div>`:''}
@@ -743,6 +753,25 @@ function upd4(scroll){
     fbSet('fbC2','no',pr&&equiv(pr.f,hgt)?'That\'s for the 576-foot drop. This one starts at 906 ft.':pr&&pr.hasVar?`Test it: when t = 2, your function gives ${fmt(pr.f(2))}, but the height is 842 ft.`:'Use t for time, like Diego\'s equation.');};
   if(scroll){const st=$$('.qstep',P),last=st[st.length-1];if(last){last.classList.add('fresh');last.scrollIntoView({behavior:'smooth',block:'nearest'});const inp=last.querySelector('input:not([readonly])');if(inp)setTimeout(()=>inp.focus({preventScroll:true}),300);}}
 }
+
+/* ---------- "Show me how" plug-in helper ---------- */
+const howVal=v=>String(+(+v).toFixed(4)).replace('-','−');
+function subHTML(expr,v,vr){ const val=howVal(v); let o='';
+  for(let i=0;i<expr.length;i++){ const ch=expr[i], pv=expr[i-1]||'', nx=expr[i+1]||'';
+    if(ch===vr&&!/[A-Za-z]/.test(pv)&&!/[A-Za-z]/.test(nx)){ const bare=pv==='('&&nx===' '; o+=`<span class="sub">${bare?val:'('+val+')'}</span>`; }
+    else o+=ch==='<'?'&lt;':ch==='&'?'&amp;':ch; }
+  return o; }
+function howBtn(key,lhs,expr,opt={}){ const vr=opt.vr||'x';
+  return `<div class="howwrap"><button type="button" class="howbtn" data-how="${key}" data-lhs="${esc(lhs)}" data-expr="${esc(expr)}" data-vr="${vr}" data-label="${esc(opt.label||'Show me how')}" ${opt.v!=null?`data-v="${opt.v}"`:''} ${opt.from?`data-from="${opt.from}"`:''}>💡 ${esc(opt.label||'Show me how')}</button><div class="how" id="how_${key}" hidden></div></div>`; }
+const exBox=html=>`<div class="exbox">📘 <b>Example:</b> ${html}</div>`;
+document.addEventListener('click',e=>{ const b=e.target.closest('.howbtn'); if(!b) return; const d=document.getElementById('how_'+b.dataset.how); if(!d) return;
+  if(!d.hidden){ d.hidden=true; b.textContent='💡 '+b.dataset.label; return; }
+  const vr=b.dataset.vr; let v=b.dataset.v!=null?+b.dataset.v:NaN;
+  if(b.dataset.from){ const el=document.getElementById(b.dataset.from); v=el&&el.value.trim()!==''?num(el.value):NaN; }
+  const lhs=b.dataset.lhs.includes('#')?b.dataset.lhs.replace('#',`<span class="sub">${howVal(v)}</span>`):b.dataset.lhs;
+  d.innerHTML=isFinite(v)?`Swap every <b>${vr}</b> for <span class="sub">${howVal(v)}</span>:<div class="howeq">${lhs} = ${subHTML(b.dataset.expr,v,vr)}</div><div class="howtip">Now do the arithmetic, or type this whole line in the box (use ^ for squared).</div>`
+    :`First find <b>${vr}</b> and type it in its box. Then click <b>Show me how</b> again and I'll plug it in for you.`;
+  d.hidden=false; b.textContent='💡 Hide'; });
 
 (function boot(){
   if(teacherAll) return startSolo();
