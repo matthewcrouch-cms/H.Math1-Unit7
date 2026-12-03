@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 7 Study Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#4B9CD3;--blue-d:#2F7AB0;--navy:#13294B;--orange:#F56600;--orange-l:#FFE3CF;--bg:#F4F8FC;--line:#DCE5EF;--muted:#5B6678;--good:#1E9E5A;--bad:#C0392B;--ink:#1B2433}
+*{box-sizing:border-box}
+body{margin:0;font-family:Lexend,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+button{font-family:inherit}
+header{background:var(--navy);color:#fff}
+.hwrap{max-width:1180px;margin:0 auto;padding:18px 16px;display:flex;align-items:center;gap:14px}
+.badge{width:52px;height:52px;border-radius:14px;background:var(--orange);display:grid;place-items:center;flex:none}
+.hwrap h1{margin:0;font-size:clamp(1.2rem,3vw,1.6rem)}
+.hwrap p{margin:0;color:#BFD8EE;font-size:.9rem}
+.hwrap .sp{flex:1}
+.hbtn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer;font-size:.9rem;white-space:nowrap}
+.layout{max-width:1180px;margin:0 auto;padding:18px 16px 40px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+nav.side{position:sticky;top:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px}
+@media(max-width:860px){nav.side{position:static;display:flex;overflow-x:auto;gap:6px;padding:6px}nav.side .nl{white-space:nowrap}nav.side .nh{display:none}}
+.nh{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding:8px 10px 4px}
+.nl{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:8px 10px;cursor:pointer;color:var(--navy);font-weight:600;font-size:.92rem}
+.nl:hover{background:#EAF3FB}.nl.on{background:var(--navy);color:#fff}
+.nl .cnt{margin-left:auto;font-size:.75rem;font-weight:700;color:var(--muted);background:#EEF2F7;border-radius:99px;padding:1px 7px}
+.nl.on .cnt{background:rgba(255,255,255,.2);color:#fff}.nl .cnt.full{background:#DDF2E5;color:#17794A}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 1px 2px rgba(19,41,75,.04),0 6px 20px rgba(19,41,75,.05);margin-bottom:16px}
+h2{margin:0 0 6px;color:var(--navy);font-size:1.4rem}
+h3{margin:0 0 10px;color:var(--navy);font-size:1.1rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--orange-l);color:#B44A00;margin-bottom:6px}
+.lead{color:#33405A;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.tcard{display:flex;flex-direction:column;gap:6px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;transition:transform .15s,border-color .15s;color:inherit}
+.tcard:hover{transform:translateY(-2px);border-color:var(--blue)}
+.tcard .top{display:flex;align-items:center;gap:10px}.tcard .ic{width:40px;height:40px;border-radius:10px;background:#EAF3FB;display:grid;place-items:center;font-size:20px;flex:none}
+.tcard b{color:var(--navy);font-size:1rem}.tcard small{color:var(--muted);font-weight:600}
+.tcard p{margin:0;font-size:.86rem;color:#33405A}
+.bar{height:8px;background:#EEF2F7;border-radius:99px;overflow:hidden;margin-top:auto}.bar i{display:block;height:100%;background:var(--good);border-radius:99px;transition:width .3s}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0}
+.key{background:#F4F8FC;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:10px 12px;font-size:.93rem}
+.key b.k{display:block;color:var(--navy);margin-bottom:2px}
+.key.o{border-left-color:var(--orange)}.key.g{border-left-color:var(--good)}
+.ex{background:#FFFDF6;border:1px solid #F1D79A;border-radius:12px;padding:10px 14px;margin:10px 0}
+.ex>b:first-child{color:#7A5600}
+.m{font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-weight:700;color:var(--navy);font-size:1.08em}
+.mbig{font-family:"Cambria Math",Cambria,serif;font-weight:700;color:var(--navy);font-size:1.35rem;text-align:center;margin:6px 0}
+.hl{color:#D35400;background:#FFE3CF;border-radius:5px;padding:0 3px}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:700px){.split{grid-template-columns:1fr}}
+svg.plot{width:100%;max-width:330px;display:block;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+table.t{border-collapse:collapse;margin:6px 0}table.t td,table.t th{border:1px solid var(--line);padding:4px 10px;text-align:center}table.t th{background:#EAF3FB;color:var(--navy)}
+.q{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:#fff}
+.q.done{border-color:#9FD8B5;background:#F7FBF8}
+.qh{display:flex;align-items:flex-start;gap:10px}
+.qn{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85rem;flex:none}
+.q.done .qn{background:var(--good)}
+.qp{flex:1;min-width:0}
+.ans{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.ans label{font-weight:700;color:var(--navy)}
+input.in{font-family:"Cambria Math",Cambria,serif;font-size:1.1rem;padding:7px 10px;border:2px solid var(--line);border-radius:10px;width:110px}
+input.in.wide{width:min(300px,100%)}
+input.in:focus{outline:none;border-color:var(--blue)}input.in.no{border-color:var(--bad);background:#FFF5F5}input.in.ok{border-color:#9FD8B5;background:#F7FBF8}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:8px 16px;font-weight:700;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn.small{padding:5px 12px;font-size:.85rem}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.choice{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 14px;cursor:pointer;font-weight:600;color:var(--navy);font-size:.95rem}
+.choice:hover{border-color:var(--blue)}.choice.ok{border-color:var(--good);background:#EAF7EF}.choice.no{border-color:var(--bad);background:#FFF5F5}
+.fb{margin-top:6px;font-weight:600;font-size:.92rem;min-height:0}.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.tools{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.lnk{background:none;border:0;color:var(--blue-d);font-weight:700;cursor:pointer;padding:2px 0;font-size:.86rem}
+.sol{background:#F4F8FC;border-radius:10px;padding:8px 12px;margin-top:6px;font-size:.92rem}
+.hint{background:#FFF8E6;border-radius:10px;padding:8px 12px;margin-top:6px;font-size:.92rem;color:#5C4300}
+.kb{display:flex;gap:5px;flex-wrap:wrap}.kb button{font-family:"Cambria Math",Cambria,serif;font-weight:700;border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:2px 10px;cursor:pointer;color:var(--navy)}
+.kb button.on{background:var(--navy);color:#fff}
+.gen{border:2px dashed var(--blue);border-radius:16px;padding:12px 14px;background:#F8FBFE}
+.score{font-size:1.1rem;font-weight:700;color:var(--navy)}
+.prog{display:flex;align-items:center;gap:10px;margin-top:8px}.prog .bar{flex:1;margin:0}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:0 16px 28px}
+/* Floating Desmos window */
+#calc{position:fixed;right:20px;bottom:20px;width:min(560px,calc(100vw - 32px));height:min(600px,calc(100vh - 110px));min-width:300px;min-height:300px;background:#fff;border:2px solid var(--navy);border-radius:14px;box-shadow:0 18px 50px rgba(15,40,60,.28);z-index:60;display:none;flex-direction:column;overflow:hidden;resize:both}
+#calc.open{display:flex}
+#calc .cbar{background:var(--navy);color:#fff;padding:6px 8px 6px 14px;display:flex;align-items:center;gap:6px;cursor:move;user-select:none;touch-action:none}
+#calc .cbar b{flex:1;font-size:.95rem}
+#calc .cbar a,#calc .cbar button{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:7px;padding:3px 9px;font-size:.85rem;font-weight:700;text-decoration:none;cursor:pointer;font-family:inherit}
+#calc iframe{flex:1;border:0;width:100%;display:block}
+#calc.dragging iframe{pointer-events:none}
+@media (max-width:560px){#calc{left:8px!important;right:8px!important;top:auto!important;bottom:8px!important;width:auto!important;height:62vh!important;resize:none}}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+  <div class="badge"><svg viewBox="0 0 40 40" width="32" height="32" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M5 34 Q20 -10 35 34"/></svg></div>
+  <div><h1>Unit 7 Study Hub</h1><p>Quadratic Functions · review and practice</p></div>
+  <div class="sp"></div>
+  <button class="hbtn" id="desmosBtn">🧮 Desmos</button>
+</div></header>
+<div class="layout">
+  <nav class="side" id="nav"></nav>
+  <main id="main"></main>
+</div>
+<footer>Honors Math 1 · Unit 7 · Quadratic Functions · Ballantyne Ridge</footer>
+<div id="calc" role="dialog" aria-label="Desmos graphing calculator">
+  <div class="cbar" id="calcbar"><b>🧮 Desmos · NC test version</b>
+    <a href="https://www.desmos.com/testing/northcarolina/graphing" target="_blank" rel="noopener">↗ New tab</a>
+    <button id="calcclose" title="Hide (your graph stays)">×</button></div>
+</div>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ---------- saved progress (this browser only) ---------- */
+const KEY='u7hub.v1'; let SAVE={done:{}};
+try{ const r=localStorage.getItem(KEY); if(r) SAVE=Object.assign({done:{}},JSON.parse(r)); }catch(e){}
+const persist=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(SAVE)); }catch(e){} };
+
+/* ---------- polynomial algebra (also evaluates numbers) ---------- */
+const SUPC={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'};
+const normSrc=src=>String(src||'').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>'^'+[...m].map(c=>SUPC[c]).join('')).replace(/\s+/g,'').replace(/[−–—]/g,'-').replace(/[·×]/g,'*').replace(/÷/g,'/').toLowerCase();
+const mkey=o=>Object.keys(o).filter(v=>o[v]).sort().map(v=>v+(o[v]>1?'^'+o[v]:'')).join('');
+const kobj=k=>{ const o={}; (k.match(/[a-z](\^\d+)?/g)||[]).forEach(t=>{ o[t[0]]=(o[t[0]]||0)+(t.length>1?+t.slice(2):1); }); return o; };
+const kdeg=k=>Object.values(kobj(k)).reduce((a,b)=>a+b,0);
+const pClean=m=>{ for(const [k,v] of [...m]) if(Math.abs(v)<1e-9) m.delete(k); return m; };
+const pAdd=(a,b,sg=1)=>{ const r=new Map(a); for(const [k,v] of b) r.set(k,(r.get(k)||0)+sg*v); return pClean(r); };
+const pMul=(a,b)=>{ const r=new Map(); for(const [k1,v1] of a) for(const [k2,v2] of b){ const o=kobj(k1),o2=kobj(k2); for(const x in o2) o[x]=(o[x]||0)+o2[x]; const k=mkey(o); r.set(k,(r.get(k)||0)+v1*v2); } return pClean(r); };
+const pScale=(a,c)=>pMul(a,new Map([['',c]]));
+function polyParse(src){
+  const s=normSrc(src); let i=0; if(!s) return null; const fail=()=>{ throw 0; };
+  function expr(){ let r=new Map(), sg=1; if(s[i]==='+') i++; else if(s[i]==='-'){ sg=-1; i++; } r=pAdd(r,term(),sg);
+    while(i<s.length&&(s[i]==='+'||s[i]==='-')){ const g=s[i]==='-'?-1:1; i++; r=pAdd(r,term(),g); } return r; }
+  function term(){ let r=factor(); while(i<s.length){ if(s[i]==='*'){ i++; r=pMul(r,factor()); } else if(s[i]==='/'){ i++; const d=factor(); if(d.size!==1||!d.has('')) fail(); r=pScale(r,1/d.get('')); } else if(/[0-9a-z(.]/.test(s[i])) r=pMul(r,factor()); else break; } return r; }
+  function factor(){ let b=base(); while(s[i]==='^'){ i++; const m=s.slice(i).match(/^\d+/); if(!m) fail(); i+=m[0].length; let r=new Map([['',1]]); for(let j=0;j<+m[0];j++) r=pMul(r,b); b=r; } return b; }
+  function base(){ const c=s[i]; if(c==='('){ i++; const r=expr(); if(s[i]!==')') fail(); i++; return r; }
+    if(c==='-'){ i++; return pScale(factor(),-1); }
+    const m=s.slice(i).match(/^(\d+\.?\d*|\.\d+)/); if(m){ i+=m[0].length; return pClean(new Map([['',+m[0]]])); }
+    if(/[a-z]/.test(c)){ i++; return new Map([[c,1]]); } fail(); }
+  try{ const r=expr(); return i===s.length?r:null; }catch(e){ return null; }
+}
+const P=src=>polyParse(src)||new Map();
+const evalNum=src=>{ const m=polyParse(src); if(!m) return NaN; if(m.size===0) return 0; if(m.size===1&&m.has('')) return m.get(''); return NaN; };
+const pEq=(a,b)=>{ if(!a||!b) return false; const ks=new Set([...a.keys(),...b.keys()]); for(const k of ks) if(Math.abs((a.get(k)||0)-(b.get(k)||0))>1e-9) return false; return true; };
+const SUPS=n=>String(n).split('').map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('');
+const kdisp=k=>k.replace(/\^(\d+)/g,(m,d)=>SUPS(d));
+const nf=n=>String(+(+n).toFixed(4)).replace('-','−');
+const korder=(a,b)=>kdeg(b)-kdeg(a)||(a<b?-1:a>b?1:0);
+function tdisp(c,k,first){ const a=Math.abs(c), sg=c<0?'−':'+'; const body=(k&&a===1?'':nf(a))+kdisp(k); return first?(c<0?'−':'')+body:` ${sg} ${body}`; }
+function fmtPoly(m){ const ks=[...m.keys()].sort(korder); if(!ks.length) return '0'; return ks.map((k,i)=>tdisp(m.get(k),k,i===0)).join(''); }
+function pieces(src){ const s=normSrc(src); const out=[]; let d=0, cur='';
+  for(let i=0;i<s.length;i++){ const c=s[i]; if(c==='(') d++; if(c===')') d--; if(d===0&&(c==='+'||c==='-')&&i>0&&!'^*/'.includes(s[i-1])){ out.push(cur); cur=c; } else cur+=c; }
+  out.push(cur); return out.filter(x=>x&&x!=='+'); }
+function polyCheck(src,target,alts=[]){
+  const m=polyParse(src);
+  if(!String(src||'').trim()) return {ok:false,msg:'Type your answer first.'};
+  if(!m) return {ok:false,msg:'I couldn\'t read that. Use ^ for exponents, like 3x^2 − 2x + 1 (or use the buttons).'};
+  if(pEq(m,target)){
+    const pc=pieces(src);
+    if(pc.some(p=>p.includes('('))) return {ok:false,msg:'That\'s equivalent, but simplify it all the way: no parentheses left.'};
+    const keys=pc.map(p=>{ const q=polyParse(p); return q&&q.size===1?[...q.keys()][0]:null; });
+    if(new Set(keys).size<keys.length||keys.includes(null)) return {ok:false,msg:'Equivalent, but combine all the like terms.'};
+    return {ok:true};
+  }
+  for(const a of alts) if(pEq(m,a.m)) return {ok:false,msg:a.msg};
+  const ks=[...new Set([...m.keys(),...target.keys()])].sort(korder);
+  const wrong=ks.filter(k=>Math.abs((m.get(k)||0)-(target.get(k)||0))>1e-9), right=ks.filter(k=>!wrong.includes(k)&&target.has(k));
+  const nm=k=>k?kdisp(k)+' term':'constant';
+  return {ok:false,msg:`${right.length?`Your ${right.map(nm).join(' and ')} ${right.length===1?'is':'are'} right. `:''}Check your ${wrong.map(nm).join(' and ')}.`};
+}
+
+/* ---------- little graph helper ---------- */
+function plot(fns,{xMin=-6,xMax=6,yMin=-6,yMax=6,step=1,ystep=null,pts=[],W=320,H=280,vline=null}={}){
+  const X=x=>30+(x-xMin)/(xMax-xMin)*(W-40), Y=y=>H-24-(y-yMin)/(yMax-yMin)*(H-36);
+  let g=''; const ys=ystep||step;
+  for(let x=Math.ceil(xMin/step)*step;x<=xMax;x+=step) g+=`<line x1="${X(x)}" x2="${X(x)}" y1="${Y(yMin)}" y2="${Y(yMax)}" stroke="#EEF2F7"/>${x?`<text x="${X(x)}" y="${H-8}" font-size="10" text-anchor="middle" fill="#5B6678">${nf(x)}</text>`:''}`;
+  for(let y=Math.ceil(yMin/ys)*ys;y<=yMax;y+=ys) g+=`<line x1="${X(xMin)}" x2="${X(xMax)}" y1="${Y(y)}" y2="${Y(y)}" stroke="#EEF2F7"/>${y?`<text x="24" y="${Y(y)+3}" font-size="10" text-anchor="end" fill="#5B6678">${nf(y)}</text>`:''}`;
+  if(yMin<=0&&yMax>=0) g+=`<line x1="${X(xMin)}" x2="${X(xMax)}" y1="${Y(0)}" y2="${Y(0)}" stroke="#13294B" stroke-width="1.5"/>`;
+  if(xMin<=0&&xMax>=0) g+=`<line x1="${X(0)}" x2="${X(0)}" y1="${Y(yMin)}" y2="${Y(yMax)}" stroke="#13294B" stroke-width="1.5"/>`;
+  if(vline!=null) g+=`<line x1="${X(vline)}" x2="${X(vline)}" y1="${Y(yMin)}" y2="${Y(yMax)}" stroke="#4B9CD3" stroke-width="2" stroke-dasharray="6 5"/>`;
+  g+=`<defs><clipPath id="cp${W}${H}"><rect x="${X(xMin)}" y="${Y(yMax)}" width="${X(xMax)-X(xMin)}" height="${Y(yMin)-Y(yMax)}"/></clipPath></defs><g clip-path="url(#cp${W}${H})">`;
+  fns.forEach(([f,c,dash])=>{ let d=''; for(let k=0;k<=200;k++){ const x=xMin+(xMax-xMin)*k/200, y=f(x); d+=(k?'L':'M')+X(x).toFixed(1)+' '+Y(Math.max(yMin-50,Math.min(yMax+50,y))).toFixed(1); } g+=`<path d="${d}" fill="none" stroke="${c||'#F56600'}" stroke-width="3" ${dash?'stroke-dasharray="7 5"':''}/>`; });
+  g+='</g>';
+  pts.forEach(([x,y,lab,c,dx,dy])=>{ g+=`<circle cx="${X(x)}" cy="${Y(y)}" r="5.5" fill="${c||'#13294B'}" stroke="#fff" stroke-width="2"/>`; if(lab) g+=`<text x="${X(x)+(dx||0)}" y="${Y(y)+(dy||-10)}" font-size="12" font-weight="700" text-anchor="middle" fill="${c||'#13294B'}" stroke="#fff" stroke-width="4" paint-order="stroke">${lab}</text>`; });
+  return `<svg class="plot" viewBox="0 0 ${W} ${H}">${g}</svg>`;
+}
+
+/* =====================================================================
+   CONTENT
+   ===================================================================== */
+const N=(t)=>`<span class="m">${t}</span>`;
+const TOPICS=[
+{id:'t1',n:'Lesson 1',icon:'🌱',title:'A Different Kind of Change',blurb:'Quadratic patterns, second differences, and maximum area.',
+ review:`<div class="keys">
+  <div class="key"><b class="k">Linear</b>The y-values change by the <b>same amount</b> each step (constant first differences).</div>
+  <div class="key o"><b class="k">Quadratic</b>The changes themselves change by the same amount: <b>constant second differences</b>. The graph is a parabola.</div>
+  <div class="key g"><b class="k">Exponential</b>The y-values are <b>multiplied</b> by the same factor each step.</div></div>
+  <div class="split"><div><div class="ex"><b>Example: is it quadratic?</b>
+  <table class="t"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>y</th><td>1</td><td>2</td><td>5</td><td>10</td><td>17</td></tr><tr><th>1st diff</th><td></td><td>+1</td><td>+3</td><td>+5</td><td>+7</td></tr><tr><th>2nd diff</th><td></td><td></td><td>+2</td><td>+2</td><td>+2</td></tr></table>
+  The second differences are all +2, so the pattern is <b>quadratic</b>.</div>
+  <div class="ex"><b>Example: Noah's garden.</b> 50 m of fence makes a rectangle. If the length is L, the width is 25 − L, so the area is ${N('A = L(25 − L)')}. The biggest area comes from a square: L = 12.5 m, area 156.25 m².</div></div>
+  <div>${plot([[x=>x*(25-x),'#F56600']],{xMin:0,xMax:25,yMin:0,yMax:170,step:5,ystep:25,pts:[[12.5,156.25,'(12.5, 156.25)','#B44A00']]})}<p class="lead" style="text-align:center;font-size:.85rem">Area vs. length: a parabola with a maximum</p></div></div>`,
+ probs:[
+  {t:'choice',p:`Is this pattern linear, quadratic, or exponential?<table class="t"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>y</th><td>3</td><td>5</td><td>9</td><td>15</td><td>23</td></tr></table>`,opts:['Linear','Quadratic','Exponential'],a:1,
+   hint:'Find the first differences, then the differences of those.',sol:'First differences: +2, +4, +6, +8. Second differences: +2, +2, +2. Constant second differences → quadratic.'},
+  {t:'choice',p:`Is this pattern linear, quadratic, or exponential?<table class="t"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>y</th><td>2</td><td>6</td><td>18</td><td>54</td></tr></table>`,opts:['Linear','Quadratic','Exponential'],a:2,
+   hint:'Try dividing each y-value by the one before it.',sol:'Each y-value is 3 times the one before (×3, ×3, ×3), so it is exponential.'},
+  {t:'poly',vars:['l'],p:`A rectangle has a perimeter of 40 cm and a length of ${N('L')} cm. Write an expression for its width.`,a:'20-l',
+   alts:[{m:P('40-l'),msg:'40 is the whole perimeter. One length + one width is only half of it: 20.'}],hint:'Length + width = half the perimeter.',sol:'Length + width = 20, so width = 20 − L.'},
+  {t:'num',p:`The area of that rectangle is ${N('A = L(20 − L)')}. What is the area when ${N('L = 5')}?`,a:75,hint:'Replace L with 5: 5(20 − 5).',sol:'A = 5(20 − 5) = 5 · 15 = 75 cm².'},
+  {t:'num',p:`Which length ${N('L')} gives the <b>largest</b> area for ${N('A = L(20 − L)')}?`,a:10,hint:'The largest area comes from a square. Or: the zeros are L = 0 and L = 20; the maximum is halfway.',sol:'Halfway between the zeros 0 and 20 is L = 10 (a 10 × 10 square), area 100 cm².'},
+  {t:'num',p:`Step ${N('n')} of a pattern has ${N('n² + 1')} tiles. How many tiles are in step 6?`,a:37,hint:'Replace n with 6.',sol:'6² + 1 = 36 + 1 = 37 tiles.'}]},
+{id:'t2',n:'Lesson 2',icon:'🪨',title:'Comparing Quadratic and Exponential',blurb:'Falling objects, d = 16t², and which function wins in the long run.',
+ review:`<div class="keys">
+  <div class="key"><b class="k">Falling objects</b>An object falls ${N('d = 16t²')} feet in t seconds (Galileo's rule).</div>
+  <div class="key o"><b class="k">Height while falling</b>Dropped from h₀ feet: ${N('h = h₀ − 16t²')}.</div>
+  <div class="key g"><b class="k">The long run</b>An increasing exponential function <b>eventually</b> passes any quadratic function.</div></div>
+  <div class="split"><div><div class="ex"><b>Example:</b> A rock is dropped from 576 ft. Its height is ${N('h = 576 − 16t²')}.<br>After 2 s: 576 − 16(2)² = 576 − 64 = <b>512 ft</b>.<br>It lands when 576 − 16t² = 0 → t² = 36 → <b>t = 6 s</b>.</div>
+  <div class="ex"><b>Example:</b> Compare ${N('x²')} and ${N('2ˣ')}: at x = 3, x² = 9 > 8 = 2³. But at x = 10, x² = 100 and 2¹⁰ = 1,024. The exponential wins in the long run.</div></div>
+  <div>${plot([[x=>x*x,'#F56600'],[x=>Math.pow(2,x),'#2F7AB0']],{xMin:0,xMax:7,yMin:0,yMax:60,step:1,ystep:10,pts:[[2,4,'',''],[4,16,'(4, 16)','#13294B',-20,-8]]})}<p class="lead" style="text-align:center;font-size:.85rem"><span style="color:#F56600;font-weight:700">x²</span> vs. <span style="color:#2F7AB0;font-weight:700">2ˣ</span>: 2ˣ pulls ahead after x = 4</p></div></div>`,
+ probs:[
+  {t:'num',p:`Using ${N('d = 16t²')}, how far (in feet) does a rock fall in 3 seconds?`,a:144,wrong:{48:'That is 16 × 3. The time is squared: 16 · 3².',96:'16 · 3² means 16 · 9, not 16 · 6.'},hint:'16 · 3²',sol:'d = 16(3)² = 16 · 9 = 144 ft.'},
+  {t:'num',p:`A ball is dropped from 400 ft. Its height is ${N('h = 400 − 16t²')}. What is its height after 2 seconds?`,a:336,wrong:{64:'64 ft is how far it has <b>fallen</b>. What is its height?',272:'Square the 2 first: 16 · 2² = 64.'},hint:'Plug in t = 2: 400 − 16(2)².',sol:'400 − 16(4) = 400 − 64 = 336 ft.'},
+  {t:'num',p:`When does that ball (${N('h = 400 − 16t²')}) hit the ground? (seconds)`,a:5,hint:'Set h = 0: 16t² = 400.',sol:'16t² = 400 → t² = 25 → t = 5 seconds.'},
+  {t:'choice',p:`At ${N('x = 10')}, which is bigger?`,opts:['x²','2ˣ','They are equal'],a:1,hint:'Calculate both: 10² and 2¹⁰.',sol:'10² = 100 and 2¹⁰ = 1,024, so 2ˣ is bigger.'},
+  {t:'choice',p:`At ${N('x = 2')}, which is bigger: ${N('f(x) = 3x²')} or ${N('g(x) = 3ˣ')}?`,opts:['f(x) = 3x²','g(x) = 3ˣ','They are equal'],a:0,hint:'f(2) = 3 · 2², g(2) = 3².',sol:'f(2) = 3 · 4 = 12 and g(2) = 9, so f is bigger here (but g wins later).'},
+  {t:'choice',p:`As x keeps increasing, which kind of function eventually has the greatest values?`,opts:['Linear','Quadratic','Increasing exponential'],a:2,hint:'Multiplying grows faster than adding, in the long run.',sol:'An increasing exponential eventually passes any quadratic or linear function.'}]},
+{id:'t3',n:'Lesson 3',icon:'💥',title:'Building Quadratic Functions for Situations',blurb:'Projectile height, vertex and zeros in context, domain and range.',
+ review:`<div class="keys">
+  <div class="key"><b class="k">Projectile model</b>${N('h(t) = −16t² + v₀t + h₀')}: v₀ = launch speed (ft/s), h₀ = starting height (ft).</div>
+  <div class="key o"><b class="k">Vertex</b>The <b>maximum height</b> and when it happens. Time: ${N('t = −b ÷ 2a')}.</div>
+  <div class="key g"><b class="k">Zeros, domain, range</b>The positive zero is when it lands. Domain: 0 ≤ t ≤ landing time. Range: 0 ≤ h ≤ max height.</div></div>
+  <div class="split"><div><div class="ex"><b>Example:</b> A ball is thrown up at 32 ft/s from 48 ft: ${N('h(t) = −16t² + 32t + 48')}.<br>Max at t = −32 ÷ (2 · −16) = 1 s; h(1) = −16 + 32 + 48 = <b>64 ft</b>.<br>Lands when h = 0: t = 3 s. Domain 0 ≤ t ≤ 3, range 0 ≤ h ≤ 64.</div></div>
+  <div>${plot([[t=>-16*t*t+32*t+48,'#F56600']],{xMin:0,xMax:3.5,yMin:0,yMax:72,step:0.5,ystep:16,pts:[[1,64,'vertex (1, 64)','#B44A00'],[3,0,'(3, 0)','#2F7AB0',0,-10],[0,48,'(0, 48)','#17794A',22,-6]]})}</div></div>`,
+ probs:[
+  {t:'poly',vars:['t'],p:`A ball is launched upward at 64 ft/s from a height of 6 ft. Write its height function ${N('h(t)')}.`,a:'-16t^2+64t+6',
+   alts:[{m:P('16t^2+64t+6'),msg:'Gravity pulls down, so the t² term is −16t².'},{m:P('-16t^2+6t+64'),msg:'v₀ (64) goes with t and h₀ (6) is the constant.'}],hint:'Use h(t) = −16t² + v₀t + h₀.',sol:'h(t) = −16t² + 64t + 6.'},
+  {t:'num',p:`For ${N('h(t) = −16t² + 64t + 6')}, what is the height at ${N('t = 1')}?`,a:54,hint:'−16(1)² + 64(1) + 6',sol:'−16 + 64 + 6 = 54 ft.'},
+  {t:'num',p:`When does it reach its maximum height? (seconds)`,a:2,wrong:{'-2':'Careful with the signs: −64 ÷ (2 · −16) is positive.',4:'That is the time it would take to come back to 6 ft. The maximum is halfway.'},hint:'t = −b ÷ 2a = −64 ÷ (2 · −16)',sol:'t = −64 ÷ (−32) = 2 seconds.'},
+  {t:'num',p:`What is its maximum height? (feet)`,a:70,hint:'Plug t = 2 back in: −16(2)² + 64(2) + 6.',sol:'−64 + 128 + 6 = 70 ft.'},
+  {t:'choice',p:`In this situation, what does the positive zero of ${N('h(t)')} represent?`,opts:['When the ball hits the ground','The maximum height','The starting height'],a:0,hint:'A zero is where h(t) = 0.',sol:'h(t) = 0 means the height is 0 ft: the ball is on the ground.'},
+  {t:'choice',p:`Which domain makes sense for the ball's flight?`,opts:['All real numbers','0 ≤ t ≤ the landing time','t ≥ 0'],a:1,hint:'Time starts at 0 and the model stops making sense once it lands.',sol:'The flight starts at t = 0 and ends when it lands, so 0 ≤ t ≤ landing time.'}],
+ gen:()=>{ const v=32*(1+Math.floor(Math.random()*3)), h0=[0,4,6,8,10,20][Math.floor(Math.random()*6)], tm=v/32, mx=-16*tm*tm+v*tm+h0;
+   return {t:'pair',labs:['time (s)','max height (ft)'],p:`A ball is launched at ${v} ft/s from ${h0} ft: ${N(`h(t) = −16t² + ${v}t${h0?' + '+h0:''}`)}. When does it reach its maximum, and how high?`,a:[tm,mx],hint:`t = −${v} ÷ (2 · −16), then plug that t back in.`,sol:`t = ${v} ÷ 32 = ${tm} s; h(${tm}) = −16(${tm})² + ${v}(${tm})${h0?' + '+h0:''} = ${mx} ft.`}; }},
+{id:'t4',n:'Lesson 4',icon:'🔲',title:'Standard Form and Factored Form',blurb:'The box method: multiply factored form into standard form.',
+ review:`<div class="keys">
+  <div class="key"><b class="k">Standard form</b>${N('ax² + bx + c')}, like x² − 2x − 15.</div>
+  <div class="key o"><b class="k">Factored form</b>A product of factors, like ${N('(x + 3)(x − 5)')}.</div>
+  <div class="key g"><b class="k">Box method</b>Each number keeps its sign. Multiply row × column, then combine the diagonal (like) terms.</div></div>
+  <div class="ex"><b>Example:</b> ${N('(x + 3)(x − 5)')}
+  <table class="t" style="margin:8px 0"><tr><th></th><th>x</th><th>−5</th></tr><tr><th>x</th><td class="m">x²</td><td class="m hl">−5x</td></tr><tr><th>+3</th><td class="m hl">3x</td><td class="m">−15</td></tr></table>
+  ${N('x² − 5x + 3x − 15 = x² − 2x − 15')}</div>
+  <div class="ex"><b>Watch out:</b> ${N('(x − 6)²')} means ${N('(x − 6)(x − 6) = x² − 12x + 36')}, <b>not</b> x² + 36.</div>`,
+ probs:[
+  {t:'poly',p:`Write ${N('(x + 4)(x + 2)')} in standard form.`,a:'x^2+6x+8',hint:'Box: x², 2x, 4x, 8.',sol:'x² + 2x + 4x + 8 = x² + 6x + 8.'},
+  {t:'poly',p:`Write ${N('(x − 3)(x + 7)')} in standard form.`,a:'x^2+4x-21',alts:[{m:P('x^2-4x-21'),msg:'Check the middle term: 7x + (−3x) = 4x.'},{m:P('x^2+4x+21'),msg:'(−3)(7) is negative.'}],hint:'Box: x², 7x, −3x, −21.',sol:'x² + 7x − 3x − 21 = x² + 4x − 21.'},
+  {t:'poly',p:`Write ${N('(2x + 1)(x − 5)')} in standard form.`,a:'2x^2-9x-5',hint:'Box: 2x², −10x, x, −5.',sol:'2x² − 10x + x − 5 = 2x² − 9x − 5.'},
+  {t:'poly',p:`Write ${N('(x − 6)²')} in standard form.`,a:'x^2-12x+36',alts:[{m:P('x^2+36'),msg:'(x − 6)² means (x − 6)(x − 6). Don\'t forget the middle terms!'},{m:P('x^2-36'),msg:'(x − 6)² means (x − 6)(x − 6). Use the box.'}],hint:'Write it as (x − 6)(x − 6).',sol:'x² − 6x − 6x + 36 = x² − 12x + 36.'},
+  {t:'poly',p:`Write ${N('x(3x − 4)')} in standard form.`,a:'3x^2-4x',hint:'Multiply x by each term.',sol:'x · 3x − x · 4 = 3x² − 4x.'},
+  {t:'choice',p:'Which expression is in <b>factored form</b>?',opts:['(x − 2)(x + 9)','x² + 7x − 18','x(x + 7) − 18'],a:0,hint:'Factored form is one product, with nothing added or subtracted outside the factors.',sol:'(x − 2)(x + 9) is a single product of factors. x(x + 7) − 18 subtracts 18 at the end, so it is not factored form.'}],
+ gen:()=>{ const r=()=>{let v=0;while(!v)v=Math.floor(Math.random()*17)-8;return v;}; const p=r(), q=r(); const f=v=>v<0?`x − ${-v}`:`x + ${v}`;
+   const tgt=pMul(P(`x+${p}`.replace('+-','-')),P(`x+${q}`.replace('+-','-')));
+   return {t:'poly',p:`Write ${N(`(${f(p)})(${f(q)})`)} in standard form.`,a:fmtPoly(tgt),hint:`Box: x², ${nf(q)}x, ${nf(p)}x, ${nf(p*q)}.`,sol:`x² + (${nf(p)} + ${nf(q)})x + (${nf(p)})(${nf(q)}) = ${fmtPoly(tgt)}.`}; }},
+{id:'t5',n:'Lesson 5',icon:'🧩',title:'Adding and Subtracting Polynomials',blurb:'Like terms, distributing the −, and perimeter problems.',
+ review:`<div class="keys">
+  <div class="key"><b class="k">Like terms</b>Same variable <b>and</b> same exponent: 3x² and −5x² are like terms; 3x² and 3x are not.</div>
+  <div class="key o"><b class="k">Adding</b>Combine like terms. The exponent stays the same: 3x² + 2x² = 5x² (not 5x⁴).</div>
+  <div class="key g"><b class="k">Subtracting</b>Distribute the − to <b>every</b> term in the second ( ), then combine.</div></div>
+  <div class="ex"><b>Example:</b> ${N('(10b² − 3b + 2) <span class="hl">−</span> (4b² + 5b + 1)')}<br>
+  Distribute: ${N('10b² − 3b + 2 <span class="hl">− 4b² − 5b − 1</span>')}<br>Combine: ${N('6b² − 8b + 1')}</div>
+  <div class="ex"><b>Perimeter:</b> add all the sides. A rectangle that is 3x + 2 by x − 1 has P = 2(3x + 2) + 2(x − 1) = 8x + 2.</div>`,
+ probs:[
+  {t:'choice',p:'Which pair are like terms?',opts:['4x² and −7x²','4x² and 4x','5y and 5'],a:0,hint:'Same variable and same exponent.',sol:'4x² and −7x² both have x². The coefficients can be different.'},
+  {t:'poly',p:`Simplify ${N('(2x² + 3x − 1) + (x² − 5x + 4)')}.`,a:'3x^2-2x+3',hint:'x² terms: 2 + 1. x terms: 3 − 5. Constants: −1 + 4.',sol:'3x² − 2x + 3.'},
+  {t:'poly',p:`Simplify ${N('(5x² − 2x + 7) − (3x² + 4x − 1)')}.`,a:'2x^2-6x+8',alts:[{m:P('2x^2+2x+6'),msg:'Distribute the − to every term: −3x² − 4x + 1.'},{m:P('2x^2-6x+6'),msg:'−(−1) = +1, so the constants are 7 + 1.'}],hint:'First: 5x² − 2x + 7 − 3x² − 4x + 1.',sol:'5x² − 2x + 7 − 3x² − 4x + 1 = 2x² − 6x + 8.'},
+  {t:'poly',vars:['a','b'],p:`Simplify ${N('(4a − 3b) − (a − 2b)')}.`,a:'3a-b',alts:[{m:P('3a-5b'),msg:'−(−2b) = +2b.'}],hint:'4a − 3b − a + 2b',sol:'4a − a − 3b + 2b = 3a − b.'},
+  {t:'poly',p:`A rectangle is ${N('3x + 2')} long and ${N('x − 1')} wide. Write its perimeter.`,a:'8x+2',alts:[{m:P('4x+1'),msg:'That is only one length + one width. A rectangle has four sides.'}],hint:'Add all four sides: (3x + 2) + (x − 1) + (3x + 2) + (x − 1).',sol:'2(3x + 2) + 2(x − 1) = 6x + 4 + 2x − 2 = 8x + 2.'},
+  {t:'poly',p:`The perimeter of a triangle is ${N('7x + 3')}. Two sides are ${N('2x + 1')} and ${N('3x − 4')}. Find the third side.`,a:'2x+6',alts:[{m:P('2x+12'),msg:'Distribute the −: (7x + 3) − (5x − 3) = 7x + 3 − 5x + 3.'},{m:P('2x'),msg:'Distribute the −: −(5x − 3) = −5x + 3.'}],hint:'Third side = perimeter − (the two known sides).',sol:'Known sides: 5x − 3. Third side: (7x + 3) − (5x − 3) = 2x + 6.'}],
+ gen:()=>{ const r=()=>{let v=0;while(!v)v=Math.floor(Math.random()*19)-9;return v;}; const A=new Map([['x^2',r()],['x',r()],['',r()]]), B=new Map([['x^2',r()],['x',r()],['',r()]]); const tg=pAdd(A,B,-1);
+   return {t:'poly',p:`Simplify ${N(`(${fmtPoly(A)}) − (${fmtPoly(B)})`)}.`,a:fmtPoly(tg),alts:[{m:pAdd(A,B),msg:'It looks like you added. Distribute the − to every term first.'}],hint:`Distribute the −: ${fmtPoly(A)}${[...B.keys()].sort(korder).map(k=>tdisp(-B.get(k),k,false)).join('')}`,sol:`${fmtPoly(A)}${[...B.keys()].sort(korder).map(k=>tdisp(-B.get(k),k,false)).join('')} = ${fmtPoly(tg)}.`}; }},
+{id:'t6',n:'Lesson 6',icon:'📈',title:'Graphs from Factored Form',blurb:'Zeros, vertex halfway between, y-intercept, and up or down.',
+ review:`<div class="keys">
+  <div class="key"><b class="k">1. Zeros</b>Set each factor = 0. (x − 4) = 0 → x = 4.</div>
+  <div class="key o"><b class="k">2–3. Vertex</b>x is halfway between the zeros. Plug that x in to get y.</div>
+  <div class="key g"><b class="k">4–5. y-intercept, direction</b>Plug in x = 0. Multiply the x-coefficients: + opens up, − opens down.</div></div>
+  <div class="split"><div><div class="ex"><b>Example:</b> ${N('y = (x − 1)(x + 5)')}<br>Zeros: x = 1 and x = −5.<br>Vertex x: (1 + −5) ÷ 2 = −2. Vertex y: (−2 − 1)(−2 + 5) = <b>−9</b>.<br>y-intercept: (0 − 1)(0 + 5) = −5.<br>1 · 1 is positive → opens up.</div></div>
+  <div>${plot([[x=>(x-1)*(x+5),'#F56600']],{xMin:-7,xMax:3,yMin:-10,yMax:8,step:1,ystep:2,vline:-2,pts:[[-5,0,'(−5, 0)','#2F7AB0',-6,-10],[1,0,'(1, 0)','#2F7AB0',10,-10],[-2,-9,'vertex (−2, −9)','#B44A00',0,22],[0,-5,'(0, −5)','#17794A',26,4]]})}</div></div>`,
+ probs:[
+  {t:'set',labs:['x =','x ='],p:`What are the zeros of ${N('y = (x − 4)(x + 2)')}?`,a:[4,-2],hint:'Set each factor equal to 0.',sol:'x − 4 = 0 → x = 4; x + 2 = 0 → x = −2.',flip:'Careful with the signs: what makes x − 4 equal 0?'},
+  {t:'pair',labs:['x','y'],p:`What is the vertex of ${N('y = (x − 4)(x + 2)')}?`,a:[1,-9],hint:'Vertex x: (4 + −2) ÷ 2. Then plug that x back in.',sol:'x = (4 − 2) ÷ 2 = 1; y = (1 − 4)(1 + 2) = (−3)(3) = −9. Vertex (1, −9).'},
+  {t:'num',p:`What is the y-intercept of ${N('y = (x − 4)(x + 2)')}?`,a:-8,hint:'Plug in x = 0.',sol:'(0 − 4)(0 + 2) = −8, so the y-intercept is (0, −8).'},
+  {t:'choice',p:`Does ${N('y = −(x − 1)(x − 5)')} open up or down?`,opts:['Up','Down'],a:1,hint:'Multiply the x-coefficients, including the − in front.',sol:'−1 · 1 · 1 is negative, so it opens down.'},
+  {t:'pair',labs:['x','y'],p:`What is the vertex of ${N('y = 2x(x − 6)')}?`,a:[3,-18],hint:'Zeros: 0 and 6. Halfway is 3.',sol:'x = 3; y = 2(3)(3 − 6) = 6(−3) = −18. Vertex (3, −18).'},
+  {t:'choice',p:`Which graph matches ${N('y = (x + 3)(x − 1)')}?`,opts:[plot([[x=>(x+3)*(x-1),'#F56600']],{xMin:-5,xMax:3,yMin:-5,yMax:5,W:150,H:130}),plot([[x=>(x-3)*(x+1),'#F56600']],{xMin:-3,xMax:5,yMin:-5,yMax:5,W:150,H:130}),plot([[x=>-(x+3)*(x-1),'#F56600']],{xMin:-5,xMax:3,yMin:-5,yMax:5,W:150,H:130})],a:0,html:true,hint:'Zeros at −3 and 1, opens up.',sol:'Zeros: x = −3 and x = 1, and 1 · 1 is positive, so it opens up.'}],
+ gen:()=>{ const r=()=>Math.floor(Math.random()*13)-6; let p=r(), q=r(); while(p===q||(p+q)%2) q=r(); const f=v=>v===0?'x':v<0?`(x + ${-v})`:`(x − ${v})`; const vx=(p+q)/2, vy=(vx-p)*(vx-q);
+   return {t:'pair',labs:['x','y'],p:`What is the vertex of ${N(`y = ${p===0?'x'+f(q):q===0?'x'+f(p):f(p)+f(q)}`)}?`,a:[vx,vy],hint:`Zeros: ${nf(p)} and ${nf(q)}. Halfway is ${nf(vx)}. Then plug it in.`,sol:`x = (${nf(p)} + ${nf(q)}) ÷ 2 = ${nf(vx)}; y = (${nf(vx)} − ${nf(p)})(${nf(vx)} − ${nf(q)}) = ${nf(vy)}.`}; }},
+{id:'t7',n:'Lesson 7',icon:'🎚️',title:'Graphing the Standard Form',blurb:'What a, b, and c do, and the vertex x = −b/2a.',
+ review:`<div class="keys">
+  <div class="key o"><b class="k">a: direction and width</b>a > 0 opens up, a < 0 opens down. Bigger |a| → narrower.</div>
+  <div class="key"><b class="k">b: slides the vertex</b>The graph still crosses the y-axis at (0, c).</div>
+  <div class="key g"><b class="k">c: the y-intercept</b>(0, c). Changing c shifts the graph up or down.</div></div>
+  <div class="split"><div><div class="ex"><b>Find the vertex in 2 steps:</b> ${N('y = x² − 6x + 5')}<br>
+  1. ${N('x = −b ÷ 2a = −(−6) ÷ (2 · 1) = <span class="hl">3</span>')}<br>
+  2. Plug that x back in: ${N('y = (<span class="hl">3</span>)² − 6(<span class="hl">3</span>) + 5 = −4')}<br>Vertex <b>(3, −4)</b>. Don't stop at x!</div>
+  <div class="ex"><b>Why −b/2a?</b> ax² + bx = x(ax + b) has zeros 0 and −b/a. Halfway between them is −b/2a.</div></div>
+  <div>${plot([[x=>x*x-6*x+5,'#F56600']],{xMin:-1,xMax:7,yMin:-5,yMax:7,step:1,vline:3,pts:[[3,-4,'vertex (3, −4)','#B44A00',0,20],[0,5,'(0, 5)','#17794A',24,4]]})}</div></div>`,
+ probs:[
+  {t:'abc',labs:['a =','b =','c ='],p:`Identify a, b, and c in ${N('y = x² + 4x − 5')}.`,a:[1,4,-5],hint:'The sign goes with the number.',sol:'a = 1, b = 4, c = −5.'},
+  {t:'abc',labs:['a =','b =','c ='],p:`Identify a, b, and c in ${N('y = 7 − 2x²')}.`,a:[-2,0,7],hint:'Rewrite it as −2x² + 0x + 7.',sol:'−2x² + 0x + 7: a = −2, b = 0, c = 7.'},
+  {t:'choice',p:`Which graph is <b>narrower</b> than ${N('y = x²')}?`,opts:['y = 3x²','y = 0.5x²','y = x² + 3'],a:0,hint:'Bigger |a| → narrower.',sol:'|3| > 1, so y = 3x² is narrower. Adding 3 only shifts it up.'},
+  {t:'num',p:`What is the x-coordinate of the vertex of ${N('y = x² − 8x + 3')}?`,a:4,wrong:{'-4':'b = −8, so −b = 8.'},hint:'x = −b ÷ 2a',sol:'x = −(−8) ÷ (2 · 1) = 8 ÷ 2 = 4.'},
+  {t:'pair',labs:['x','y'],p:`What is the vertex of ${N('y = x² − 8x + 3')}?`,a:[4,-13],hint:'Plug x = 4 back in.',sol:'y = 4² − 8(4) + 3 = 16 − 32 + 3 = −13. Vertex (4, −13).'},
+  {t:'pair',labs:['x','y'],p:`What is the vertex of ${N('y = 2x² + 12x')}?`,a:[-3,-18],wrong:{'-6':'That is −b ÷ 2. Divide by 2a = 4.'},hint:'x = −12 ÷ (2 · 2), then plug it in.',sol:'x = −12 ÷ 4 = −3; y = 2(9) + 12(−3) = 18 − 36 = −18. Vertex (−3, −18).'},
+  {t:'choice',p:`What happens to the graph of ${N('y = x² + 4x + c')} when c increases?`,opts:['It shifts up','It shifts left','It gets narrower'],a:0,hint:'c is the y-intercept.',sol:'Increasing c raises every point, so the graph shifts up. The vertex x (−2) stays the same.'}],
+ gen:()=>{ const as=[1,1,1,-1,2,-2,3]; const a=as[Math.floor(Math.random()*as.length)]; let vx=Math.floor(Math.random()*9)-4; if(!vx) vx=2; const b=-2*a*vx; const c=Math.floor(Math.random()*13)-6; const vy=a*vx*vx+b*vx+c;
+   return {t:'pair',labs:['x','y'],p:`What is the vertex of ${N(`y = ${fmtPoly(pClean(new Map([['x^2',a],['x',b],['',c]])))}`)}?`,a:[vx,vy],hint:'x = −b ÷ 2a, then plug that x back in for y.',sol:`x = −(${nf(b)}) ÷ (2 · ${nf(a)}) = ${nf(vx)}; y = ${nf(a)}(${nf(vx)})² + ${nf(b)}(${nf(vx)}) + ${nf(c)} = ${nf(vy)}.`}; }}
+];
+
+/* =====================================================================
+   PROBLEM RENDERING + CHECKING
+   ===================================================================== */
+const PROB={}; // id -> problem
+TOPICS.forEach(T=>T.probs.forEach((p,i)=>{ p.id=`${T.id}_${i}`; PROB[p.id]=p; if(p.t==='poly'&&typeof p.a==='string') p.tg=P(p.a); if(p.alts) p.alts=p.alts; }));
+const shuf=(n)=>{ const a=[...Array(n).keys()]; for(let i=n-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const ORDER={};
+function inputs(p){
+  if(p.t==='choice'){ ORDER[p.id]=ORDER[p.id]||shuf(p.opts.length); return `<div class="ch">${ORDER[p.id].map(i=>`<button class="choice" data-opt="${i}">${p.html?p.opts[i]:esc(p.opts[i])}</button>`).join('')}</div>`; }
+  if(p.t==='num') return `<div class="ans"><input class="in" inputmode="text" autocomplete="off" data-i="0" aria-label="answer"><button class="btn" data-chk>Check</button></div>`;
+  if(p.t==='poly'){ const vs=p.vars||['x']; return `<div class="ans"><input class="in wide" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-i="0" aria-label="answer"><button class="btn" data-chk>Check</button></div>
+    <div class="kb">${vs.map(v=>`<button type="button" data-ins="${v}">${v}</button>`).join('')}${vs.length===1?`<button type="button" data-ins="${vs[0]}²">${vs[0]}²</button>`:''}<button type="button" data-ins="^">xⁿ</button><button type="button" data-ins="−">−</button></div>`; }
+  const labs=p.labs||[];
+  if(p.t==='pair') return `<div class="ans"><span class="m">(</span><input class="in" style="width:80px" data-i="0" aria-label="${labs[0]}"><span class="m">,</span><input class="in" style="width:80px" data-i="1" aria-label="${labs[1]}"><span class="m">)</span><button class="btn" data-chk>Check</button></div>${labs[0]!=='x'?`<div class="lead" style="font-size:.82rem">(${labs[0]}, ${labs[1]})</div>`:''}`;
+  return `<div class="ans">${labs.map((l,i)=>`<label>${l}</label><input class="in" style="width:80px" data-i="${i}" aria-label="${l}">`).join('')}<button class="btn" data-chk>Check</button></div>`;
+}
+function qHTML(p,n){
+  const done=SAVE.done[p.id];
+  return `<div class="q ${done?'done':''}" id="q_${p.id}" data-pid="${p.id}"><div class="qh"><div class="qn">${done?'✓':n}</div><div class="qp"><div>${p.p}</div>${inputs(p)}
+    <div class="fb ${done?'ok':''}">${done?'✓ Correct!':''}</div>
+    <div class="tools"><button class="lnk" data-hint>💡 Hint</button><button class="lnk" data-sol ${done?'':'hidden'}>📖 Show solution</button></div>
+    <div class="hint" hidden>${p.hint||''}</div><div class="sol" ${done?'':'hidden'}>${p.sol||''}</div></div></div></div>`;
+}
+function check(p,root){
+  const fb=$('.fb',root), ins=$$('input.in',root), vals=ins.map(e=>e.value);
+  let ok=false, msg='Not quite. Try again, or use the hint.';
+  if(p.t==='num'){ const v=evalNum(vals[0]); if(!isFinite(v)) msg='Type a number (you can type a calculation, like 16*9).'; else { ok=Math.abs(v-p.a)<1e-6; if(!ok&&p.wrong&&p.wrong[nf(v).replace('−','-')]) msg=p.wrong[nf(v).replace('−','-')]; } }
+  else if(p.t==='poly'){ const r=polyCheck(vals[0],p.tg||P(p.a),p.alts||[]); ok=r.ok; if(!ok) msg=r.msg; }
+  else { const v=vals.map(evalNum); if(v.some(x=>!isFinite(x))) msg='Fill in every box with a number.';
+    else if(p.t==='set'){ const a=[...v].sort((x,y)=>x-y), b=[...p.a].sort((x,y)=>x-y); ok=a.every((x,i)=>Math.abs(x-b[i])<1e-6); if(!ok&&p.flip){ const c=[...p.a].map(x=>-x).sort((x,y)=>x-y); if(a.every((x,i)=>Math.abs(x-c[i])<1e-6)) msg=p.flip; } }
+    else { ok=v.every((x,i)=>Math.abs(x-p.a[i])<1e-6); if(!ok){ ins.forEach((e,i)=>e.classList.toggle('no',Math.abs(v[i]-p.a[i])>1e-6)); if(p.wrong&&p.wrong[nf(v[0]).replace('−','-')]) msg=p.wrong[nf(v[0]).replace('−','-')]; else if(p.t==='pair'&&Math.abs(v[0]-p.a[0])<1e-6) msg='Your x is right. Plug it back into the equation to find y.'; } } }
+  return {ok,msg};
+}
+function wire(root,onDone){
+  $$('.q',root).forEach(q=>{ const p=PROB[q.dataset.pid]; if(!p) return; let tries=0;
+    const finish=(ok,msg)=>{ const fb=$('.fb',q); tries++;
+      if(ok){ fb.className='fb ok'; fb.textContent='✓ Correct!'; q.classList.add('done'); $('.qn',q).textContent='✓'; $('.sol',q).hidden=false; $('[data-sol]',q).hidden=false; $$('input.in',q).forEach(e=>{e.classList.remove('no');e.classList.add('ok');}); if(!p.gen){ SAVE.done[p.id]=true; persist(); } if(onDone) onDone(p,true); }
+      else { fb.className='fb no'; fb.innerHTML=msg; $('[data-sol]',q).hidden=false; if(onDone) onDone(p,false); } };
+    $$('[data-opt]',q).forEach(b=>b.onclick=()=>{ $$('[data-opt]',q).forEach(x=>x.classList.remove('no')); const ok=+b.dataset.opt===p.a; b.classList.add(ok?'ok':'no'); finish(ok,'Not quite. Try again, or use the hint.'); });
+    const c=$('[data-chk]',q); if(c) c.onclick=()=>{ const r=check(p,q); finish(r.ok,r.msg); };
+    $$('input.in',q).forEach(e=>{ e.addEventListener('keydown',ev=>{ if(ev.key==='Enter'&&c) c.click(); }); e.addEventListener('input',()=>{ e.classList.remove('no'); e.value=e.value.replace(/\^(\d)/g,(m,d)=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]); }); });
+    $$('[data-ins]',q).forEach(b=>b.onclick=()=>{ const e=$('input.in',q); const a=e.selectionStart??e.value.length; e.value=e.value.slice(0,a)+b.dataset.ins+e.value.slice(e.selectionEnd??a); e.focus(); e.setSelectionRange(a+b.dataset.ins.length,a+b.dataset.ins.length); e.dispatchEvent(new Event('input')); });
+    $('[data-hint]',q).onclick=()=>{ const h=$('.hint',q); h.hidden=!h.hidden; };
+    $('[data-sol]',q).onclick=()=>{ const s=$('.sol',q); s.hidden=!s.hidden; };
+  });
+}
+
+/* =====================================================================
+   VIEWS
+   ===================================================================== */
+let VIEW='home';
+const cnt=T=>T.probs.filter(p=>SAVE.done[p.id]).length;
+function renderNav(){
+  const all=TOPICS.reduce((a,T)=>a+T.probs.length,0), dn=TOPICS.reduce((a,T)=>a+cnt(T),0);
+  $('#nav').innerHTML=`<button class="nl ${VIEW==='home'?'on':''}" data-go="home">🏠 Home <span class="cnt ${dn===all?'full':''}">${dn}/${all}</span></button><div class="nh">Topics</div>
+   ${TOPICS.map(T=>`<button class="nl ${VIEW===T.id?'on':''}" data-go="${T.id}">${T.icon} ${T.n.replace('Lesson ','L')}: ${T.title.split(' ').slice(0,3).join(' ')}${T.title.split(' ').length>3?'…':''} <span class="cnt ${cnt(T)===T.probs.length?'full':''}">${cnt(T)}/${T.probs.length}</span></button>`).join('')}
+   <div class="nh">Test yourself</div><button class="nl ${VIEW==='mix'?'on':''}" data-go="mix">🎯 Mixed review</button>`;
+  $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+}
+function go(v){ VIEW=v; renderNav(); (v==='home'?home:v==='mix'?mixed:()=>topic(v))(); window.scrollTo({top:0,behavior:'smooth'}); }
+function home(){
+  $('#main').innerHTML=`<div class="card"><span class="tag">Unit 7 · Quadratic Functions</span><h2>Study Hub</h2>
+    <p class="lead">Pick a topic to review the key ideas and worked examples, then practice. Every problem checks your answer, with a hint and a full solution if you need them. Your progress is saved in this browser.</p>
+    <p class="lead" style="margin-top:6px">Tip: answer boxes can do math. Type <b>16*9</b> or <b>(3)^2 - 6(3) + 5</b> and press Check. For exponents, use the <b>xⁿ</b> button or type ^.</p></div>
+    <div class="grid">${TOPICS.map(T=>`<button class="tcard" data-go="${T.id}"><div class="top"><div class="ic">${T.icon}</div><div><small>${T.n}</small><br><b>${T.title}</b></div></div><p>${T.blurb}</p><div class="prog"><div class="bar"><i style="width:${cnt(T)/T.probs.length*100}%"></i></div><small>${cnt(T)}/${T.probs.length}</small></div></button>`).join('')}
+    <button class="tcard" data-go="mix"><div class="top"><div class="ic">🎯</div><div><small>All lessons</small><br><b>Mixed Review</b></div></div><p>10 random problems from the whole unit. See how ready you are for the test.</p></button></div>`;
+  $$('#main [data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+}
+function topic(id){
+  const T=TOPICS.find(t=>t.id===id), i=TOPICS.indexOf(T);
+  $('#main').innerHTML=`<div class="card"><span class="tag">${T.n}</span><h2>${T.icon} ${T.title}</h2><h3 style="margin-top:12px">Review</h3>${T.review}</div>
+    <div class="card"><h3>Practice</h3><div class="prog"><div class="bar"><i id="tbar" style="width:${cnt(T)/T.probs.length*100}%"></i></div><small id="tcnt">${cnt(T)}/${T.probs.length} correct</small></div>
+    <div id="plist">${T.probs.map((p,k)=>qHTML(p,k+1)).join('')}</div>
+    ${T.gen?`<div class="gen" style="margin-top:14px"><h3 style="margin-bottom:4px">🔁 More practice</h3><p class="lead" style="font-size:.9rem">A new problem every time you click.</p><div id="genq"></div><button class="btn ghost small" id="newgen" style="margin-top:6px">New problem</button></div>`:''}
+    <div class="row" style="display:flex;justify-content:space-between;gap:8px;margin-top:14px;flex-wrap:wrap">${i>0?`<button class="btn ghost" data-go="${TOPICS[i-1].id}">← ${TOPICS[i-1].n}</button>`:'<span></span>'}${i<TOPICS.length-1?`<button class="btn" data-go="${TOPICS[i+1].id}">${TOPICS[i+1].n} →</button>`:'<button class="btn" data-go="mix">Mixed review →</button>'}</div></div>`;
+  wire($('#plist'),()=>{ $('#tbar').style.width=cnt(T)/T.probs.length*100+'%'; $('#tcnt').textContent=`${cnt(T)}/${T.probs.length} correct`; renderNav(); });
+  $$('#main [data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+  if(T.gen){ let k=0; const make=()=>{ const g=T.gen(); g.id=`${T.id}_gen${k++}`; PROB[g.id]=g; if(g.t==='poly') g.tg=P(g.a); $('#genq').innerHTML=qHTML(g,'★'); wire($('#genq')); }; make(); $('#newgen').onclick=make; }
+}
+function mixed(){
+  const pool=TOPICS.flatMap(T=>T.probs.map(p=>({p,T})));
+  const pick=shuf(pool.length).slice(0,10).map(i=>pool[i]);
+  let score=0, answered=new Set(), firstTry=new Set();
+  $('#main').innerHTML=`<div class="card"><span class="tag">All lessons</span><h2>🎯 Mixed Review</h2><p class="lead">10 random problems from the whole unit. Your score counts problems you get right on the <b>first</b> try.</p>
+    <p class="score" id="mscore">Score: 0 / 10</p><div id="mlist">${pick.map(({p,T},k)=>qHTML(p,k+1).replace('<div class="qp">',`<div class="qp"><small style="color:var(--muted);font-weight:700">${T.n} · ${T.title}</small>`)).join('')}</div>
+    <button class="btn" id="again" style="margin-top:10px">🔀 New set of 10</button></div>`;
+  $$('#mlist .q').forEach(q=>{ q.classList.remove('done'); $('.qn',q).textContent=$('.qn',q).textContent==='✓'?'':$('.qn',q).textContent; $('.fb',q).textContent=''; $('.fb',q).className='fb'; $('.sol',q).hidden=true; $('[data-sol]',q).hidden=true; });
+  $$('#mlist .qn').forEach((e,k)=>e.textContent=k+1);
+  wire($('#mlist'),(p,ok)=>{ if(!answered.has(p.id)){ answered.add(p.id); if(ok){ firstTry.add(p.id); score++; } } $('#mscore').textContent=`Score: ${score} / 10${answered.size===10?` · ${score>=8?'Great job! 🎉':score>=6?'Nice work. Review the topics you missed.':'Keep practicing. Open the topics you missed.'}`:''}`; renderNav(); });
+  $('#again').onclick=mixed;
+}
+
+/* ---------- Desmos window ---------- */
+const calcBox=$('#calc');
+$('#desmosBtn').onclick=()=>{ if(!calcBox.querySelector('iframe')){ const f=document.createElement('iframe'); f.src='https://www.desmos.com/testing/northcarolina/graphing'; f.title='Desmos graphing calculator'; calcBox.appendChild(f); } calcBox.classList.toggle('open'); };
+$('#calcclose').onclick=()=>calcBox.classList.remove('open');
+(function(){ const bar=$('#calcbar'); let sx,sy,ox,oy;
+  bar.addEventListener('pointerdown',e=>{ if(e.target.closest('a,button')) return; const r=calcBox.getBoundingClientRect(); sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top; calcBox.style.left=ox+'px';calcBox.style.top=oy+'px';calcBox.style.right='auto';calcBox.style.bottom='auto';calcBox.classList.add('dragging');bar.setPointerCapture(e.pointerId); });
+  bar.addEventListener('pointermove',e=>{ if(!calcBox.classList.contains('dragging')) return; calcBox.style.left=Math.min(Math.max(0,ox+e.clientX-sx),innerWidth-80)+'px'; calcBox.style.top=Math.min(Math.max(0,oy+e.clientY-sy),innerHeight-40)+'px'; });
+  const stop=()=>calcBox.classList.remove('dragging'); bar.addEventListener('pointerup',stop); bar.addEventListener('pointercancel',stop); })();
+
+go('home');
+</script>
+</body>
+</html>
