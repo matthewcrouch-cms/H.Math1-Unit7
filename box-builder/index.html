@@ -285,7 +285,8 @@ function persist(){
   else LS.set(KEY,state);
 }
 const pushTry=(arr,t)=>{arr.push(t);if(arr.length>15)arr.shift();};
-function pushMe(){ if(!LIVE) return; DB.update(`${base()}/students/${LIVE.sid}`,{name:LIVE.name,demo:!!LIVE.demo,stage:state.stage,seen:DB.ts(),work:JSON.parse(JSON.stringify(state))}).catch(()=>{}); }
+const dbSafe=(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).map(([a,b])=>[(a===''?'_c':a).replace(/[.#$\/\[\]]/g,'_'),b])):v;
+function pushMe(){ if(!LIVE) return; try{ DB.update(`${base()}/students/${LIVE.sid}`,{name:LIVE.name,demo:!!LIVE.demo,stage:state.stage,seen:DB.ts(),work:JSON.parse(JSON.stringify(state,dbSafe))}).catch(e=>console.warn('save failed',e)); }catch(e){ console.warn('save failed',e); } }
 function cleanup(){ unsubs.forEach(u=>u()); unsubs=[]; if(heartbeat) clearInterval(heartbeat); heartbeat=null; stopSim(); }
 function renderHeader(){
   $('#hbtns').innerHTML = LIVE

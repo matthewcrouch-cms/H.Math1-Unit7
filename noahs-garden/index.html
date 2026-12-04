@@ -332,7 +332,7 @@ function persist(){
   if(LIVE){ clearTimeout(syncT); syncT=setTimeout(pushMe,350); LS.set('noahs:live:work:'+LIVE.code,state); }
   else LS.set(SOLO_KEY,state);
 }
-function pushMe(){ if(!LIVE) return; DB.update(`${base()}/students/${LIVE.sid}`,{name:LIVE.name,demo:!!LIVE.demo,phase:state.phase,seen:DB.ts(),work:JSON.parse(JSON.stringify(state))}).catch(()=>{}); }
+function pushMe(){ if(!LIVE) return; try{ DB.update(`${base()}/students/${LIVE.sid}`,{name:LIVE.name,demo:!!LIVE.demo,phase:state.phase,seen:DB.ts(),work:JSON.parse(JSON.stringify(state))}).catch(e=>console.warn('save failed',e)); }catch(e){ console.warn('save failed',e); } }
 function cleanup(){ unsubs.forEach(u=>u()); unsubs=[]; if(heartbeat) clearInterval(heartbeat); heartbeat=null; stopTimer(); }
 
 function renderHeader(){
